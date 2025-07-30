@@ -1,9 +1,0 @@
-<wpml-config>
-	<admin-texts>
-		<key name="avp_title" />
-		<key name="avp_subtitle" />
-		<key name="avp_enter_text" />
-		<key name="avp_exit_text" />
-		<key name="avp_warning_text" />
-	</admin-texts>
-</wpml-config>
