@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.0
+Version: 1.1.1
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Yeasin
@@ -18,14 +18,14 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 // Helper: Check if visitor is a Search Engine Crawler
 function avp_is_crawler() {
     $crawlers = 'Googlebot|Bingbot|Slurp|DuckDuckBot|Baiduspider|YandexBot|Sogou|Exabot|facebot|facebookexternalhit|twitterbot';
-    $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';
+    $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
     return preg_match('/(' . $crawlers . ')/i', $user_agent);
 }
 
 // Enqueue Frontend Scripts and Styles
 add_action('wp_enqueue_scripts', 'avp_enqueue_assets');
 function avp_enqueue_assets() {
-    $plugin_version = '1.1.0';
+    $plugin_version = '1.1.1';
     wp_enqueue_style('avp-style', plugin_dir_url(__FILE__) . 'assets/css/style.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-css', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/flatpickr.min.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-theme-dark', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/themes/dark.css', array(), $plugin_version);
@@ -40,26 +40,25 @@ function avp_enqueue_assets() {
         'redirectUrl' => esc_url(get_option('avp_redirect_url', 'https://google.com')),
         'minAge' => $min_age,
         'errorSelectDate' => __('Please select your date of birth.', 'advanced-age-verification-popup'),
+        /* translators: %d: Minimum age requirement */
         'errorUnderage' => sprintf(__('You must be %d or older to enter.', 'advanced-age-verification-popup'), $min_age)
     ));
-}
 
-// Inject Dynamic CSS Styling to the Header
-add_action('wp_head', 'avp_dynamic_styles');
-function avp_dynamic_styles() {
+    // Inject Dynamic CSS Styling via inline style
     $bg_color = sanitize_hex_color(get_option('avp_color_popup_bg', '#1a1b20'));
     $primary_color = sanitize_hex_color(get_option('avp_color_primary', '#10b981'));
     $text_color = sanitize_hex_color(get_option('avp_color_text', '#ffffff'));
     $muted_color = sanitize_hex_color(get_option('avp_color_text_muted', '#9ca3af'));
     
-    echo "<style>
+    $custom_css = "
         :root {
             --avp-bg-popup: {$bg_color};
             --avp-primary: {$primary_color};
             --avp-text-main: {$text_color};
             --avp-text-muted: {$muted_color};
         }
-    </style>";
+    ";
+    wp_add_inline_style('avp-style', $custom_css);
 }
 
 // Enqueue Admin Scripts for Media Uploader & Color Picker
@@ -191,6 +190,14 @@ function avp_settings_page() {
         .avp-donate-box .dashicons-heart { color: #d63638; }
         .avp-btn-donate { display: inline-block; background: #007cba; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
         .avp-btn-donate:hover { background: #006ba1; color: #fff; }
+        
+        /* Review Widget Styles */
+        .avp-review-box { background: #fff; border: 1px solid #ccd0d4; padding: 24px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,.05); border-radius: 4px; margin-top: 24px; }
+        .avp-review-box h3 { margin-top: 0; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .avp-review-box p { color: #646970; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+        .avp-review-box .dashicons-star-filled { color: #f59e0b; }
+        .avp-btn-review { display: inline-block; background: #f59e0b; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
+        .avp-btn-review:hover { background: #d97706; color: #fff; }
     </style>
 
     <div class="wrap">
@@ -341,13 +348,23 @@ function avp_settings_page() {
                 </form>
             </div>
             
-            <!-- SIDEBAR: DONATE -->
+            <!-- SIDEBAR: WIDGETS -->
             <div class="avp-admin-sidebar">
+                
+                <!-- DONATE WIDGET -->
                 <div class="avp-donate-box">
                     <h3><span class="dashicons dashicons-heart"></span> Support the Plugin</h3>
                     <p>If you find this plugin helpful for your business, consider buying the developer a coffee! Your support helps keep this plugin free and actively maintained.</p>
                     <a href="https://wise.com/pay/me/yeasinm6" target="_blank" class="avp-btn-donate">Donate to Author</a>
                 </div>
+
+                <!-- REVIEW WIDGET -->
+                <div class="avp-review-box">
+                    <h3><span class="dashicons dashicons-star-filled"></span> Enjoying the Plugin?</h3>
+                    <p>Unlike your visitors, we don't need a birth certificate—just some love! If this plugin saved your site from a headache, please leave us a review. It fuels the developer's caffeine addiction!</p>
+                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-review">Rate Us on WP.org ⭐</a>
+                </div>
+
             </div>
         </div>
     </div>
