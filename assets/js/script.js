@@ -5,6 +5,13 @@ jQuery(document).ready(function($) {
     // Ensure the overlay exists before running logic
     if ($overlay.length === 0) return;
 
+    // ✅ NEW: Client-side cookie check for Cache Compatibility
+    // If the server serves a cached page, this prevents the popup from showing.
+    if (document.cookie.indexOf('age_verified=yes') !== -1) {
+        $overlay.remove();
+        return;
+    }
+
     // Trigger smooth entrance animation
     setTimeout(function() {
         $overlay.removeClass('avp-hidden').addClass('avp-show');

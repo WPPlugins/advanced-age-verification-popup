@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.1
+Version: 1.1.2
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Yeasin
@@ -25,7 +25,7 @@ function avp_is_crawler() {
 // Enqueue Frontend Scripts and Styles
 add_action('wp_enqueue_scripts', 'avp_enqueue_assets');
 function avp_enqueue_assets() {
-    $plugin_version = '1.1.1';
+    $plugin_version = '1.1.2';
     wp_enqueue_style('avp-style', plugin_dir_url(__FILE__) . 'assets/css/style.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-css', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/flatpickr.min.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-theme-dark', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/themes/dark.css', array(), $plugin_version);

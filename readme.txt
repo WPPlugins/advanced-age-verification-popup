@@ -4,7 +4,7 @@ Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -64,6 +64,9 @@ Yes, it is translation-ready and supports any language.
 3. Clean, tabbed Admin settings page with Color Picker.
 
 == Changelog ==
+
+= 1.1.2 =
+* Bug Fix: Added client-side cookie detection to fix popup re-appearing on cached pages.
 
 = 1.1.1 =
 * Tweak: Added a "Review us on WordPress" request widget to the settings page sidebar.
