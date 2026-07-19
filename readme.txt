@@ -4,7 +4,7 @@ Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -27,6 +27,16 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 * **Custom Logo Upload:** Use the native WordPress Media Uploader.
 * **Redirect Underage Users:** Send failed verifications to a custom URL.
 * **WooCommerce Compatible:** Works perfectly on all pages and is highly responsive for mobile devices.
+
+### 🚀 Pro Features Available Now!
+
+* **Geo-Location & Country-Based Rules:** Set different minimum ages per country (e.g., US:21, UK:18) and completely block or redirect visitors from specific countries or illegal US states.
+* **Advanced WooCommerce Integrations:** Apply the age gate strictly to specific product categories or product IDs, protect cart/checkout stages, and automatically bypass verification for past verified customers.
+* **Premium Design & Templates:** Instantly apply 1-click aesthetic themes (Winery, Cyber Vape, Minimalist CBD), pick custom Google Fonts, and add full-screen background images or looping MP4 background videos.
+* **Terms & Conditions Compliance:** Force visitors to check a mandatory terms/privacy agreement box before they are allowed to verify and enter the website.
+* **Legal Audit Trail Logging:** Securely log the IP addresses, timestamps, and countries of successful entries into a lightweight custom database table, complete with 1-click CSV exporting for state audits.
+* **Analytics & Marketing Pixels:** Track views, passes, and drop-off rates on an interactive Chart.js dashboard, and fire native conversion events directly into GA4 and Meta Pixel for razor-sharp ad retargeting.
+* **Developer & Agency Tools:** Export your perfect settings configuration into a clean JSON file to deploy instantly on other client sites, and customize cookie prefixes to easily bypass aggressive server caching.
 
 ### Use Cases
 
@@ -65,6 +75,12 @@ Yes, it is translation-ready and supports any language.
 
 == Changelog ==
 
+= 1.1.3 =
+* New: Added an elegant "Get Pro" tab in the settings menu to showcase upcoming premium features.
+* New: Added quick "Settings" and "Upgrade to Pro" action links on the WordPress Plugins page.
+* Tweak: Added internal developer hooks (filters and actions) to allow future Pro extensibility.
+* Tweak: Updated frontend JavaScript to better handle cookie pathing in strictly cached environments.
+
 = 1.1.2 =
 * Bug Fix: Added client-side cookie detection to fix popup re-appearing on cached pages.
 
@@ -96,6 +112,9 @@ Yes, it is translation-ready and supports any language.
 * Cookie storage for verified users.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Introduces a Pro roadmap landing page, new settings shortcuts, and caching compatibility improvements.
 
 = 1.1.1 =
 Minor update adding a review request widget to the settings page and optimizing WordPress repository assets.

@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.2
+Version: 1.1.3
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Yeasin
@@ -35,14 +35,18 @@ function avp_enqueue_assets() {
 
     $min_age = absint(get_option('avp_min_age', 18));
     
-    wp_localize_script('avp-script', 'avpData', array(
+    // ✅ PRO DOORWAY #1: We put the data into a variable ($frontend_data) and wrap it in apply_filters().
+    // This allows the Pro plugin to step in and modify the age limit based on the user's country.
+    $frontend_data = array(
         'cookieDuration' => absint(get_option('avp_cookie_duration', 30)),
         'redirectUrl' => esc_url(get_option('avp_redirect_url', 'https://google.com')),
         'minAge' => $min_age,
         'errorSelectDate' => __('Please select your date of birth.', 'advanced-age-verification-popup'),
         /* translators: %d: Minimum age requirement */
         'errorUnderage' => sprintf(__('You must be %d or older to enter.', 'advanced-age-verification-popup'), $min_age)
-    ));
+    );
+    
+    wp_localize_script('avp-script', 'avpData', apply_filters('avp_frontend_data', $frontend_data));
 
     // Inject Dynamic CSS Styling via inline style
     $bg_color = sanitize_hex_color(get_option('avp_color_popup_bg', '#1a1b20'));
@@ -154,6 +158,36 @@ function avp_add_popup() {
 add_action('admin_menu', 'avp_create_menu');
 function avp_create_menu() {
     add_menu_page(__('Age Verification', 'advanced-age-verification-popup'), __('Age Verification', 'advanced-age-verification-popup'), 'manage_options', 'age-verification', 'avp_settings_page', 'dashicons-shield-alt');
+    
+    // ✅ Add the Landing Page submenu ONLY if the Pro plugin is NOT active
+    if ( ! function_exists( 'avp_pro_init' ) ) {
+        add_submenu_page(
+            'age-verification',
+            __('Upgrade to Pro', 'advanced-age-verification-popup'),
+            '<span style="color:#8b5cf6; font-weight:bold;">' . __('Get Pro 🚀', 'advanced-age-verification-popup') . '</span>',
+            'manage_options',
+            'avp-pro-landing',
+            'avp_pro_landing_page_html'
+        );
+    }
+}
+
+// Add Action Links to the Plugins Page
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'avp_plugin_action_links' );
+function avp_plugin_action_links( $links ) {
+    // 1. Settings Link
+    $settings_url = admin_url( 'admin.php?page=age-verification' );
+    $settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'advanced-age-verification-popup' ) . '</a>';
+    array_unshift( $links, $settings_link );
+
+    // 2. Pro Link (Only show if Pro is NOT active)
+    if ( ! function_exists( 'avp_pro_init' ) ) {
+        $upgrade_url = admin_url( 'admin.php?page=avp-pro-landing' );
+        $upgrade_link = '<a href="' . esc_url( $upgrade_url ) . '" style="color: #8b5cf6; font-weight: 700;">' . esc_html__( 'Upgrade to Pro 🚀', 'advanced-age-verification-popup' ) . '</a>';
+        array_unshift( $links, $upgrade_link );
+    }
+
+    return $links;
 }
 
 // Settings Page
@@ -198,6 +232,9 @@ function avp_settings_page() {
         .avp-review-box .dashicons-star-filled { color: #f59e0b; }
         .avp-btn-review { display: inline-block; background: #f59e0b; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
         .avp-btn-review:hover { background: #d97706; color: #fff; }
+        
+        /* Pro Badge Style */
+        .avp-pro-badge { background: #8b5cf6; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
     </style>
 
     <div class="wrap">
@@ -210,6 +247,18 @@ function avp_settings_page() {
                     <a href="#tab-appearance" class="nav-tab"><?php esc_html_e('Text & Images', 'advanced-age-verification-popup'); ?></a>
                     <a href="#tab-styling" class="nav-tab"><?php esc_html_e('Colors & Styling', 'advanced-age-verification-popup'); ?></a>
                     <a href="#tab-advanced" class="nav-tab"><?php esc_html_e('Advanced', 'advanced-age-verification-popup'); ?></a>
+                    
+                    <?php 
+                    // ✅ Add the "Get Pro" Tab conditionally here if Pro is not active
+                    if ( ! function_exists( 'avp_pro_init' ) ) : 
+                    ?>
+                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=avp-pro-landing' ) ); ?>" class="nav-tab avp-external-link" style="color: #8b5cf6; font-weight: bold;"><?php esc_html_e('Get Pro 🚀', 'advanced-age-verification-popup'); ?></a>
+                    <?php endif; ?>
+
+                    <?php 
+                    // ✅ PRO DOORWAY #2: This allows the Pro plugin to inject its tabs here in the menu!
+                    do_action('avp_admin_tabs'); 
+                    ?>
                 </h2>
 
                 <form method="post" action="options.php">
@@ -343,6 +392,11 @@ function avp_settings_page() {
                             </tr>
                         </table>
                     </div>
+                    
+                    <?php 
+                    // ✅ PRO DOORWAY #3: This allows the Pro plugin to inject the actual settings fields for the Geo-Location tab!
+                    do_action('avp_admin_tab_content'); 
+                    ?>
 
                     <?php submit_button(); ?>
                 </form>
@@ -373,6 +427,11 @@ function avp_settings_page() {
     jQuery(document).ready(function($){
         // Tab Navigation
         $('#avp-tabs a').on('click', function(e) {
+            // ✅ Allow the Get Pro link to work normally and bypass the tab switching script
+            if ( $(this).hasClass('avp-external-link') ) {
+                return;
+            }
+
             e.preventDefault();
             $('#avp-tabs a').removeClass('nav-tab-active');
             $(this).addClass('nav-tab-active');
@@ -437,4 +496,87 @@ function avp_register_settings() {
     register_setting('avp-settings', 'avp_color_primary', 'sanitize_hex_color');
     register_setting('avp-settings', 'avp_color_text', 'sanitize_hex_color');
     register_setting('avp-settings', 'avp_color_text_muted', 'sanitize_hex_color');
+}
+
+// Render the Pro Landing Page
+function avp_pro_landing_page_html() {
+    ?>
+    <style>
+        .avp-pro-landing { max-width: 1000px; margin: 20px auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; color: #1d2327; }
+        .avp-pro-hero { background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%); color: #fff; padding: 60px 40px; border-radius: 12px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 40px; position: relative; overflow: hidden; }
+        .avp-pro-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%); }
+        .avp-pro-hero h1 { color: #fff; font-size: 36px; font-weight: 800; margin: 0 0 15px 0; position: relative; z-index: 1; }
+        .avp-pro-hero p { font-size: 18px; color: #a5b4fc; max-width: 600px; margin: 0 auto 30px auto; line-height: 1.6; position: relative; z-index: 1; }
+        .avp-pro-btn { display: inline-block; background: #8b5cf6; color: #fff; padding: 15px 35px; font-size: 18px; font-weight: 600; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); position: relative; z-index: 1; }
+        .avp-pro-btn:hover { background: #7c3aed; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6); }
+        .avp-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .avp-feature-card { background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: transform 0.3s ease; }
+        .avp-feature-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.05); border-color: #c7d2fe; }
+        .avp-feature-icon { font-size: 32px; margin-bottom: 15px; display: inline-block; padding: 12px; background: #f3f4f6; border-radius: 12px; }
+        .avp-feature-card h3 { font-size: 20px; font-weight: 700; margin: 0 0 10px 0; color: #111827; }
+        .avp-feature-card p { margin: 0; color: #4b5563; line-height: 1.5; font-size: 15px; }
+        .avp-contact-footer { text-align: center; padding: 40px; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .avp-contact-footer h2 { margin: 0 0 10px 0; font-size: 24px; color: #111827; }
+        .avp-contact-footer p { color: #6b7280; margin-bottom: 25px; }
+    </style>
+
+    <div class="wrap">
+        <div class="avp-pro-landing">
+            
+            <!-- Hero Section -->
+            <div class="avp-pro-hero">
+                <h1>Take Your Store to the Next Level</h1>
+                <p>Unlock Geo-Location, WooCommerce category targeting, compliance audit logs, and premium aesthetic templates.</p>
+                <a href="https://yeasinwp.com/contact-us/" target="_blank" class="avp-pro-btn">Contact Author for Pro Version</a>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="avp-features-grid">
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🌍</div>
+                    <h3>Geo-Location & Targeting</h3>
+                    <p>Set different age limits per country (e.g., US:21, UK:18). Instantly block access from strict states or entire countries.</p>
+                </div>
+                
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🛒</div>
+                    <h3>Advanced WooCommerce</h3>
+                    <p>Only trigger the age gate for specific WooCommerce categories or products. Bypass the popup for past verified customers.</p>
+                </div>
+
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">⚖️</div>
+                    <h3>Legal Audit Logging</h3>
+                    <p>Protect your business. Log the IP, country, and timestamp of every verified visitor securely to a CSV-exportable database.</p>
+                </div>
+
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🎨</div>
+                    <h3>Premium Aesthetics</h3>
+                    <p>Unlock 1-click industry templates (Vape, Wine, CBD), custom Google Fonts, background images, and loopable MP4 video backgrounds.</p>
+                </div>
+
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">📈</div>
+                    <h3>Analytics & Tracking</h3>
+                    <p>Visualize your popup drop-off rate with an interactive chart. Automatically send 'Age Gate Passed' events to GA4 and Meta Pixel.</p>
+                </div>
+
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🛠️</div>
+                    <h3>Developer & Agency Tools</h3>
+                    <p>Export your perfect setup as a JSON file and deploy it across client sites. Change cookie prefixes to bypass strict server caching.</p>
+                </div>
+            </div>
+
+            <!-- Footer CTA -->
+            <div class="avp-contact-footer">
+                <h2>Ready to unlock these features?</h2>
+                <p>The Pro version is currently available directly from the developer.</p>
+                <a href="https://yeasinwp.com/contact-us/" target="_blank" class="avp-pro-btn" style="background: #111827; box-shadow: none;">Contact to Purchase Pro</a>
+            </div>
+
+        </div>
+    </div>
+    <?php
 }

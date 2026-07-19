@@ -7,7 +7,8 @@ jQuery(document).ready(function($) {
 
     // ✅ NEW: Client-side cookie check for Cache Compatibility
     // If the server serves a cached page, this prevents the popup from showing.
-    if (document.cookie.indexOf('age_verified=yes') !== -1) {
+    var cookieName = (typeof avpData !== 'undefined' && avpData.cookieName) ? avpData.cookieName : 'age_verified';
+if (document.cookie.indexOf(cookieName + '=yes') !== -1) {
         $overlay.remove();
         return;
     }
@@ -33,14 +34,13 @@ jQuery(document).ready(function($) {
     // ✅ Helper function to handle cookies and close popup
     function closePopup() {
         var isRememberChecked = $('#avp-remember-me').length ? $('#avp-remember-me').is(':checked') : true;
+var cookiePath = avpData.cookiePath ? avpData.cookiePath : "/";
         
-        if (isRememberChecked) {
-            // Long-term cookie based on settings (e.g. 30 days)
-            document.cookie = "age_verified=yes; max-age=" + (avpData.cookieDuration * 24 * 60 * 60) + "; path=/";
-        } else {
-            // Session cookie (Expires when browser closes)
-            document.cookie = "age_verified=yes; path=/";
-        }
+if (isRememberChecked) {
+    document.cookie = cookieName + "=yes; max-age=" + (avpData.cookieDuration * 24 * 60 * 60) + "; path=" + cookiePath;
+} else {
+    document.cookie = cookieName + "=yes; path=" + cookiePath;
+}
         
         $overlay.removeClass('avp-show').addClass('avp-hiding');
         setTimeout(function() {
