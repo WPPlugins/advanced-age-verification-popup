@@ -4,7 +4,7 @@ Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,6 +30,7 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 
 ### 🚀 Pro Features Available Now!
 
+* **Manual Identity Verification (KYC):** Enforce strict compliance by requiring users to upload a photo of their ID (NID, Passport, Driver's License) alongside their Date of Birth. Admins receive beautiful HTML email notifications with attachments and can review/approve users via a backend Lightbox. Approvals send a "Magic Link" that instantly grants the user access!
 * **Geo-Location & Country-Based Rules:** Set different minimum ages per country (e.g., US:21, UK:18) and completely block or redirect visitors from specific countries or illegal US states.
 * **Advanced WooCommerce Integrations:** Apply the age gate strictly to specific product categories or product IDs, protect cart/checkout stages, and automatically bypass verification for past verified customers.
 * **Premium Design & Templates:** Instantly apply 1-click aesthetic themes (Winery, Cyber Vape, Minimalist CBD), pick custom Google Fonts, and add full-screen background images or looping MP4 background videos.
@@ -75,6 +76,11 @@ Yes, it is translation-ready and supports any language.
 
 == Changelog ==
 
+= 1.1.4 =
+* Bug Fix: Fixed a critical responsive layout issue on iOS (iPhone/Safari) where the Date of Birth calendar input would break out of its container and trigger unwanted screen auto-zooming.
+* Tweak: Streamlined the admin settings interface. When the Pro plugin is active, settings tabs intelligently merge into a unified "General" view for a cleaner workspace.
+* Pro: Added full architecture support for the new Manual KYC Identity Verification module (Global ID uploads, Admin Lightbox Review, HTML Emails, and Magic Link approvals).
+
 = 1.1.3 =
 * New: Added an elegant "Get Pro" tab in the settings menu to showcase upcoming premium features.
 * New: Added quick "Settings" and "Upgrade to Pro" action links on the WordPress Plugins page.
@@ -112,6 +118,9 @@ Yes, it is translation-ready and supports any language.
 * Cookie storage for verified users.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+Crucial mobile responsiveness fixes for iOS Safari and admin interface improvements to support the new Manual KYC Identity module.
 
 = 1.1.3 =
 Introduces a Pro roadmap landing page, new settings shortcuts, and caching compatibility improvements.
