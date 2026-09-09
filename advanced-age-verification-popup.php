@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.4
+Version: 1.1.5
 Requires at least: 5.0
 Requires PHP: 7.4
 Author: Yeasin
@@ -25,7 +25,7 @@ function avp_is_crawler() {
 // Enqueue Frontend Scripts and Styles
 add_action('wp_enqueue_scripts', 'avp_enqueue_assets');
 function avp_enqueue_assets() {
-    $plugin_version = '1.1.4';
+    $plugin_version = '1.1.5';
     wp_enqueue_style('avp-style', plugin_dir_url(__FILE__) . 'assets/css/style.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-css', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/flatpickr.min.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-theme-dark', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/themes/dark.css', array(), $plugin_version);
@@ -35,20 +35,16 @@ function avp_enqueue_assets() {
 
     $min_age = absint(get_option('avp_min_age', 18));
     
-    // ✅ PRO DOORWAY #1: We put the data into a variable ($frontend_data) and wrap it in apply_filters().
-    // This allows the Pro plugin to step in and modify the age limit based on the user's country.
     $frontend_data = array(
         'cookieDuration' => absint(get_option('avp_cookie_duration', 30)),
         'redirectUrl' => esc_url(get_option('avp_redirect_url', 'https://google.com')),
         'minAge' => $min_age,
         'errorSelectDate' => __('Please select your date of birth.', 'advanced-age-verification-popup'),
-        /* translators: %d: Minimum age requirement */
         'errorUnderage' => sprintf(__('You must be %d or older to enter.', 'advanced-age-verification-popup'), $min_age)
     );
     
     wp_localize_script('avp-script', 'avpData', apply_filters('avp_frontend_data', $frontend_data));
 
-    // Inject Dynamic CSS Styling via inline style
     $bg_color = sanitize_hex_color(get_option('avp_color_popup_bg', '#1a1b20'));
     $primary_color = sanitize_hex_color(get_option('avp_color_primary', '#10b981'));
     $text_color = sanitize_hex_color(get_option('avp_color_text', '#ffffff'));
@@ -62,12 +58,36 @@ function avp_enqueue_assets() {
             --avp-text-muted: {$muted_color};
         }
         
-        /* Bulletproof Global & iOS Safari Fixes */
+        #avp-overlay {
+            padding: 15px !important; 
+            box-sizing: border-box !important;
+        }
+
+        #avp-popup {
+            max-height: 85vh !important; 
+            overflow-y: auto !important; 
+            -webkit-overflow-scrolling: touch !important; 
+            border-radius: 12px !important; 
+            width: 100% !important;
+            margin: auto !important; 
+        }
+
+        #avp-popup::-webkit-scrollbar {
+            width: 5px;
+        }
+        #avp-popup::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #avp-popup::-webkit-scrollbar-thumb {
+            background: var(--avp-primary);
+            border-radius: 10px;
+        }
+        
         .avp-popup-inner {
             box-sizing: border-box !important;
             max-width: 100% !important;
             width: 100% !important;
-            overflow: hidden !important;
+            padding-bottom: 15px !important; 
         }
         
         .avp-dob-wrapper,
@@ -83,9 +103,9 @@ function avp_enqueue_assets() {
             width: 100% !important;
             max-width: 100% !important;
             box-sizing: border-box !important;
-            -webkit-appearance: none !important; /* Strips Apple's default input styling */
+            -webkit-appearance: none !important; 
             appearance: none !important;
-            font-size: 16px !important; /* Prevents iPhone from auto-zooming and breaking layout */
+            font-size: 16px !important; 
             margin: 0 !important;
         }
     ";
@@ -186,7 +206,6 @@ add_action('admin_menu', 'avp_create_menu');
 function avp_create_menu() {
     add_menu_page(__('Age Verification', 'advanced-age-verification-popup'), __('Age Verification', 'advanced-age-verification-popup'), 'manage_options', 'age-verification', 'avp_settings_page', 'dashicons-shield-alt');
     
-    // ✅ Add the Landing Page submenu ONLY if the Pro plugin is NOT active
     if ( ! function_exists( 'avp_pro_init' ) ) {
         add_submenu_page(
             'age-verification',
@@ -199,21 +218,29 @@ function avp_create_menu() {
     }
 }
 
-// Add Action Links to the Plugins Page
+// Add Action Links (Under plugin name)
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'avp_plugin_action_links' );
 function avp_plugin_action_links( $links ) {
-    // 1. Settings Link
     $settings_url = admin_url( 'admin.php?page=age-verification' );
     $settings_link = '<a href="' . esc_url( $settings_url ) . '">' . esc_html__( 'Settings', 'advanced-age-verification-popup' ) . '</a>';
     array_unshift( $links, $settings_link );
 
-    // 2. Pro Link (Only show if Pro is NOT active)
     if ( ! function_exists( 'avp_pro_init' ) ) {
         $upgrade_url = admin_url( 'admin.php?page=avp-pro-landing' );
         $upgrade_link = '<a href="' . esc_url( $upgrade_url ) . '" style="color: #8b5cf6; font-weight: 700;">' . esc_html__( 'Upgrade to Pro 🚀', 'advanced-age-verification-popup' ) . '</a>';
         array_unshift( $links, $upgrade_link );
     }
 
+    return $links;
+}
+
+// Add Row Meta Links (Next to "By Yeasin | View details")
+add_filter( 'plugin_row_meta', 'avp_plugin_row_meta', 10, 2 );
+function avp_plugin_row_meta( $links, $file ) {
+    if ( plugin_basename( __FILE__ ) === $file ) {
+        $site_link = '<a href="https://yeasinwp.com/plugin/advanced-age-verification-popup" target="_blank" aria-label="' . esc_attr__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '</a>';
+        $links[] = $site_link;
+    }
     return $links;
 }
 
@@ -252,7 +279,6 @@ function avp_settings_page() {
         .avp-btn-donate { display: inline-block; background: #007cba; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
         .avp-btn-donate:hover { background: #006ba1; color: #fff; }
         
-        /* Review Widget Styles */
         .avp-review-box { background: #fff; border: 1px solid #ccd0d4; padding: 24px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,.05); border-radius: 4px; margin-top: 24px; }
         .avp-review-box h3 { margin-top: 0; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .avp-review-box p { color: #646970; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
@@ -260,7 +286,6 @@ function avp_settings_page() {
         .avp-btn-review { display: inline-block; background: #f59e0b; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 4px; font-weight: 600; transition: background 0.2s; }
         .avp-btn-review:hover { background: #d97706; color: #fff; }
         
-        /* Pro Badge Style */
         .avp-pro-badge { background: #8b5cf6; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle; }
     </style>
 
@@ -281,16 +306,12 @@ function avp_settings_page() {
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=avp-pro-landing' ) ); ?>" class="nav-tab avp-external-link" style="color: #8b5cf6; font-weight: bold;"><?php esc_html_e('Get Pro 🚀', 'advanced-age-verification-popup'); ?></a>
                     <?php endif; ?>
 
-                    <?php 
-                    // ✅ PRO DOORWAY #2: This allows the Pro plugin to inject its tabs here in the menu!
-                    do_action('avp_admin_tabs'); 
-                    ?>
+                    <?php do_action('avp_admin_tabs'); ?>
                 </h2>
 
                 <form method="post" action="options.php">
                     <?php settings_fields('avp-settings'); do_settings_sections('avp-settings'); ?>
                     
-                    <!-- TAB 1: GENERAL -->
                     <div id="tab-general" class="avp-tab-content active">
                         <table class="form-table">
                             <tr valign="top">
@@ -299,20 +320,20 @@ function avp_settings_page() {
                                     <select name="avp_verification_method" id="avp_verification_method">
                                         <option value="yesno" <?php selected( get_option('avp_verification_method'), 'yesno' ); ?>><?php esc_html_e( 'Yes / No Buttons', 'advanced-age-verification-popup' ); ?></option>
                                         <option value="dob" <?php selected( get_option('avp_verification_method'), 'dob' ); ?>><?php esc_html_e( 'Date of Birth (Calendar)', 'advanced-age-verification-popup' ); ?></option>
-                                        <option value="face_id" <?php selected( get_option('avp_verification_method'), 'face_id' ); ?>><?php esc_html_e( 'Face & ID Scan (Pro)', 'advanced-age-verification-popup' ); ?></option>
+                                        <option value="face_id" <?php selected( get_option('avp_verification_method'), 'face_id' ); ?>><?php esc_html_e( 'Manual ID Document Upload (Pro)', 'advanced-age-verification-popup' ); ?></option>
                                     </select>
                                 </td>
                             </tr>
 
                             <?php if ( $is_pro_active ) : ?>
                             <tr valign="top" id="avp_dob_face_row" style="display: none;">
-                                <th scope="row"><?php esc_html_e( 'Biometric DOB Verification', 'advanced-age-verification-popup' ); ?></th>
+                                <th scope="row"><?php esc_html_e( 'Identity Document Verification', 'advanced-age-verification-popup' ); ?></th>
                                 <td>
                                     <label>
                                         <input type="checkbox" name="avp_dob_face_verify" id="avp_dob_face_verify" value="1" <?php checked( get_option('avp_dob_face_verify'), '1' ); ?> />
-                                        <?php esc_html_e( 'Require users to verify their Date of Birth via Face & ID Scan (Pro)', 'advanced-age-verification-popup' ); ?>
+                                        <?php esc_html_e( 'Require users to upload an ID document to verify their Date of Birth (Pro)', 'advanced-age-verification-popup' ); ?>
                                     </label>
-                                    <p class="description">If checked, users will enter their DOB and then scan their ID to prove it matches.</p>
+                                    <p class="description">If checked, users will enter their DOB and then securely upload an ID to prove it matches.</p>
                                 </td>
                             </tr>
                             <?php endif; ?>
@@ -334,8 +355,7 @@ function avp_settings_page() {
                             <hr style="margin: 40px 0 20px 0; border: 0; border-top: 1px solid #ccc;">
                             <h2><?php esc_html_e( 'Text & Images', 'advanced-age-verification-popup' ); ?></h2>
                         <?php else : ?>
-                    </div> <!-- Close General Tab -->
-                    <!-- TAB 2: APPEARANCE -->
+                    </div> 
                     <div id="tab-appearance" class="avp-tab-content">
                         <?php endif; ?>
 
@@ -377,8 +397,7 @@ function avp_settings_page() {
                             <hr style="margin: 40px 0 20px 0; border: 0; border-top: 1px solid #ccc;">
                             <h2><?php esc_html_e( 'Colors & Styling', 'advanced-age-verification-popup' ); ?></h2>
                         <?php else : ?>
-                    </div> <!-- Close Appearance Tab -->
-                    <!-- TAB 3: STYLING -->
+                    </div> 
                     <div id="tab-styling" class="avp-tab-content">
                         <?php endif; ?>
 
@@ -411,8 +430,7 @@ function avp_settings_page() {
                             <hr style="margin: 40px 0 20px 0; border: 0; border-top: 1px solid #ccc;">
                             <h2><?php esc_html_e( 'Advanced / Tools', 'advanced-age-verification-popup' ); ?></h2>
                         <?php else : ?>
-                    </div> <!-- Close Styling Tab -->
-                    <!-- TAB 4: ADVANCED -->
+                    </div> 
                     <div id="tab-advanced" class="avp-tab-content">
                         <?php endif; ?>
 
@@ -450,34 +468,26 @@ function avp_settings_page() {
                             </tr>
                         </table>
                         
-                    </div> <!-- Safely closes either tab-advanced (Free) or tab-general (Pro) -->
+                    </div> 
                     
-                    <?php 
-                    // ✅ PRO DOORWAY #3: This allows the Pro plugin to inject the actual settings fields for the Geo-Location tab!
-                    do_action('avp_admin_tab_content'); 
-                    ?>
+                    <?php do_action('avp_admin_tab_content'); ?>
 
                     <?php submit_button(); ?>
                 </form>
             </div>
             
-            <!-- SIDEBAR: WIDGETS -->
             <div class="avp-admin-sidebar">
-                
-                <!-- DONATE WIDGET -->
                 <div class="avp-donate-box">
                     <h3><span class="dashicons dashicons-heart"></span> Support the Plugin</h3>
                     <p>If you find this plugin helpful for your business, consider buying the developer a coffee! Your support helps keep this plugin free and actively maintained.</p>
                     <a href="https://wise.com/pay/me/yeasinm6" target="_blank" class="avp-btn-donate">Donate to Author</a>
                 </div>
 
-                <!-- REVIEW WIDGET -->
                 <div class="avp-review-box">
                     <h3><span class="dashicons dashicons-star-filled"></span> Enjoying the Plugin?</h3>
                     <p>Unlike your visitors, we don't need a birth certificate—just some love! If this plugin saved your site from a headache, please leave us a review. It fuels the developer's caffeine addiction!</p>
                     <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-review">Rate Us on WP.org ⭐</a>
                 </div>
-
             </div>
         </div>
     </div>
@@ -485,21 +495,17 @@ function avp_settings_page() {
 <script type="text/javascript">
     jQuery(document).ready(function($){
         
-        // Pass PHP status to Javascript
         var isProActive = <?php echo function_exists( 'avp_pro_init' ) ? 'true' : 'false'; ?>;
         var proLandingUrl = '<?php echo esc_url( admin_url( 'admin.php?page=avp-pro-landing' ) ); ?>';
 
-        // Master Tab Switcher Function
         function activateTab(target) {
             if (!target || !$(target).length) return;
 
-            // Update UI tabs and content visibility
             $('#avp-tabs a').removeClass('nav-tab-active');
             $('#avp-tabs a[href="' + target + '"]').addClass('nav-tab-active');
             $('.avp-tab-content').removeClass('active');
             $(target).addClass('active');
 
-            // Save active tab in browser storage and URL hash
             localStorage.setItem('avp_active_tab', target);
             if (history.pushState) {
                 history.pushState(null, null, target);
@@ -507,14 +513,12 @@ function avp_settings_page() {
                 location.hash = target;
             }
 
-            // CRITICAL: Update WordPress hidden HTTP Referer field so options.php redirects back to THIS tab
             $('input[name="_wp_http_referer"]').each(function() {
                 var cleanUrl = $(this).val().split('#')[0];
                 $(this).val(cleanUrl + target);
             });
         }
 
-        // Tab Click Handler
         $('#avp-tabs a').on('click', function(e) {
             if ( $(this).hasClass('avp-external-link') ) return;
             e.preventDefault();
@@ -522,7 +526,6 @@ function avp_settings_page() {
             activateTab(target);
         });
 
-        // Restore active tab on load (Priority: 1. URL Hash, 2. LocalStorage)
         var currentHash = window.location.hash;
         var savedTab = localStorage.getItem('avp_active_tab');
 
@@ -532,12 +535,10 @@ function avp_settings_page() {
             activateTab(savedTab);
         }
 
-        // --- Dynamic Biometric UI Toggle & Redirect ---
         function toggleBiometricUI() {
             var method = $('#avp_verification_method').val();
             var dobFaceChecked = $('#avp_dob_face_verify').length ? $('#avp_dob_face_verify').is(':checked') : false;
-            var identityTab = $('a[href="#tab-identity"]'); 
-
+            
             if (method === 'face_id' && !isProActive) {
                 window.location.href = proLandingUrl;
                 return;
@@ -548,26 +549,15 @@ function avp_settings_page() {
             } else if ($('#avp_dob_face_row').length) {
                 $('#avp_dob_face_row').hide();
             }
-
-            if (isProActive && (method === 'face_id' || (method === 'dob' && dobFaceChecked))) {
-                identityTab.fadeIn(200);
-            } else {
-                identityTab.hide();
-                if (identityTab.hasClass('nav-tab-active') && !identityTab.is(':visible')) {
-                    activateTab('#tab-general');
-                }
-            }
         }
 
         $('#avp_verification_method, #avp_dob_face_verify').on('change', toggleBiometricUI);
         toggleBiometricUI();
 
-        // Initialize WP Color Picker
         if (typeof $.fn.wpColorPicker === 'function') {
             $('.avp-color-picker').wpColorPicker();
         }
 
-        // Media Uploader
         var mediaUploader;
         $('#avp_upload_logo_btn').click(function(e) {
             e.preventDefault();
@@ -596,9 +586,6 @@ function avp_settings_page() {
     });
 </script>    
     
-    
-    
-    
 <?php }
 
 add_action('admin_init', 'avp_register_settings');
@@ -617,28 +604,29 @@ function avp_register_settings() {
     register_setting('avp-settings', 'avp_bypass_crawlers', 'sanitize_text_field');
     register_setting('avp-settings', 'avp_show_remember_me', 'sanitize_text_field');
     
-    // Color Settings
     register_setting('avp-settings', 'avp_color_popup_bg', 'sanitize_hex_color');
     register_setting('avp-settings', 'avp_color_primary', 'sanitize_hex_color');
     register_setting('avp-settings', 'avp_color_text', 'sanitize_hex_color');
     register_setting('avp-settings', 'avp_color_text_muted', 'sanitize_hex_color');
-    // NEW: Biometric Face Scan Setting
     register_setting('avp-settings', 'avp_dob_face_verify', 'sanitize_text_field');
 }
-
 
 // Render the Pro Landing Page
 function avp_pro_landing_page_html() {
     ?>
     <style>
-        .avp-pro-landing { max-width: 1000px; margin: 20px auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; color: #1d2327; }
+        /* 🛑 FORCE HIDE ALL ADMIN NOTICES & WARNINGS ON THIS PAGE 🛑 */
+        .notice, .updated, .error, .update-nag, .is-dismissible { display: none !important; }
+        #wpbody-content > .notice { display: none !important; }
+
+        .avp-pro-landing { max-width: 1100px; margin: 20px auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; color: #1d2327; }
         .avp-pro-hero { background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%); color: #fff; padding: 60px 40px; border-radius: 12px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 40px; position: relative; overflow: hidden; }
         .avp-pro-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 60%); }
         .avp-pro-hero h1 { color: #fff; font-size: 36px; font-weight: 800; margin: 0 0 15px 0; position: relative; z-index: 1; }
-        .avp-pro-hero p { font-size: 18px; color: #a5b4fc; max-width: 600px; margin: 0 auto 30px auto; line-height: 1.6; position: relative; z-index: 1; }
+        .avp-pro-hero p { font-size: 18px; color: #a5b4fc; max-width: 700px; margin: 0 auto 30px auto; line-height: 1.6; position: relative; z-index: 1; }
         .avp-pro-btn { display: inline-block; background: #8b5cf6; color: #fff; padding: 15px 35px; font-size: 18px; font-weight: 600; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); position: relative; z-index: 1; }
         .avp-pro-btn:hover { background: #7c3aed; color: #fff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6); }
-        .avp-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .avp-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; margin-bottom: 50px; }
         .avp-feature-card { background: #fff; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: transform 0.3s ease; }
         .avp-feature-card:hover { transform: translateY(-5px); box-shadow: 0 12px 20px rgba(0,0,0,0.05); border-color: #c7d2fe; }
         .avp-feature-icon { font-size: 32px; margin-bottom: 15px; display: inline-block; padding: 12px; background: #f3f4f6; border-radius: 12px; }
@@ -652,51 +640,53 @@ function avp_pro_landing_page_html() {
     <div class="wrap">
         <div class="avp-pro-landing">
             
-            <!-- Hero Section -->
             <div class="avp-pro-hero">
                 <h1>Take Your Store to the Next Level</h1>
-                <p>Unlock Manual KYC Identity Reviews, Geo-Location targeting, WooCommerce category rules, compliance audit logs, and premium aesthetic templates.</p>
+                <p>Unlock Manual KYC Identity Reviews, Strict Anti-Bypass Lockouts, Frictionless Inline WooCommerce Checkout, and premium aesthetic templates.</p>
                 <a href="https://yeasinwp.com/contact-us/" target="_blank" class="avp-pro-btn">Contact Author for Pro Version</a>
             </div>
 
-            <!-- Features Grid -->
             <div class="avp-features-grid">
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">🪪</div>
                     <h3>Manual Identity Verification (KYC)</h3>
-                    <p>Require visitors to upload government IDs, passports, or driver's licenses globally. Review submissions with backend Lightbox modals and approve via 1-click Magic Links.</p>
+                    <p>Require visitors to upload government IDs, passports, or driver's licenses. Review submissions with backend Lightbox modals and approve via 1-click Magic Links.</p>
                 </div>
-
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🔒</div>
+                    <h3>Strict Anti-Bypass Lockout</h3>
+                    <p>Stop teenagers from refreshing the page to fake their age. Failed age checks instantly drop a 24-hour cookie and IP-based lockout to physically block underage users.</p>
+                </div>
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🛒</div>
+                    <h3>Inline WooCommerce Checkout</h3>
+                    <p>Hate homepage popups? Embed the age verification directly into your WooCommerce checkout page. Customers browse freely, but the payment form remains completely locked.</p>
+                </div>
+                <div class="avp-feature-card">
+                    <div class="avp-feature-icon">🛡️</div>
+                    <h3>Secure Vault & Watermarks</h3>
+                    <p>Automatically stamp uploaded IDs with your site name and date to prevent reuse. Documents are safely moved to a hidden, .htaccess-protected vault for compliance.</p>
+                </div>
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">🌍</div>
                     <h3>Geo-Location & Targeting</h3>
-                    <p>Set different age limits per country (e.g., US:21, UK:18). Instantly block access from strict states or entire countries.</p>
+                    <p>Set different age limits per country (e.g., US:21, UK:18). Instantly block access from strict states or entire countries to protect your business legally.</p>
                 </div>
-                
-                <div class="avp-feature-card">
-                    <div class="avp-feature-icon">🛒</div>
-                    <h3>Advanced WooCommerce</h3>
-                    <p>Only trigger the age gate for specific WooCommerce categories or products. Bypass the popup for past verified customers.</p>
-                </div>
-
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">⚖️</div>
                     <h3>Legal Audit Logging</h3>
                     <p>Protect your business. Log the IP, country, and timestamp of every verified visitor securely to a CSV-exportable database.</p>
                 </div>
-
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">🎨</div>
                     <h3>Premium Aesthetics</h3>
                     <p>Unlock 1-click industry templates (Vape, Wine, CBD), custom Google Fonts, background images, and loopable MP4 video backgrounds.</p>
                 </div>
-
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">📈</div>
                     <h3>Analytics & Tracking</h3>
                     <p>Visualize your popup drop-off rate with an interactive chart. Automatically send 'Age Gate Passed' events to GA4 and Meta Pixel.</p>
                 </div>
-
                 <div class="avp-feature-card">
                     <div class="avp-feature-icon">🛠️</div>
                     <h3>Developer & Agency Tools</h3>
@@ -704,7 +694,6 @@ function avp_pro_landing_page_html() {
                 </div>
             </div>
 
-            <!-- Footer CTA -->
             <div class="avp-contact-footer">
                 <h2>Ready to unlock these features?</h2>
                 <p>The Pro version is currently available directly from the developer.</p>
@@ -716,51 +705,32 @@ function avp_pro_landing_page_html() {
     <?php
 }
 
-// ==========================================
-// PRO UPSELL ADMIN NOTIFICATION WIDGET
-// ==========================================
-
 add_action('admin_notices', 'avp_pro_upsell_admin_notice');
 function avp_pro_upsell_admin_notice() {
-    // 1. Check if the user is an admin
     if ( ! current_user_can( 'manage_options' ) ) return;
-
-    // 2. Do not show if the Pro version is already active
     if ( function_exists( 'avp_pro_init' ) ) return;
 
-    // 3. WP.org Policy Safe: Limit notice strictly to Dashboard, Plugins, and Age Verification pages
     $screen = get_current_screen();
     if ( $screen && ! in_array( $screen->id, array( 'dashboard', 'plugins', 'toplevel_page_age-verification' ) ) ) {
         return;
     }
 
     $user_id = get_current_user_id();
-
-    // 4. Check if the user dismissed it permanently
     if ( get_user_meta( $user_id, 'avp_pro_notice_dismissed', true ) ) return;
-
-    // 5. Check if the user clicked "Remind me later" (Snoozed for 7 days)
     $snooze_time = get_user_meta( $user_id, 'avp_pro_notice_dismissed_until', true );
     if ( $snooze_time && time() < $snooze_time ) return;
 
-    // Display Widget
     $landing_url = esc_url( admin_url( 'admin.php?page=avp-pro-landing' ) );
     $nonce = wp_create_nonce( 'avp_dismiss_notice' );
     ?>
     <div class="notice is-dismissible avp-pro-notice" style="display:flex; align-items:center; border-left: 4px solid #8b5cf6; padding: 15px 15px 15px 0; margin-top: 15px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.04);">
-        
-        <!-- Icon -->
         <div style="background: #8b5cf6; border-radius: 8px; padding: 12px; display:flex; align-items:center; justify-content:center; margin: 0 20px;">
             <span class="dashicons dashicons-shield" style="color:#fff; font-size: 32px; width: 32px; height: 32px;"></span>
         </div>
-        
-        <!-- Text Content -->
         <div style="flex-grow: 1;">
             <p style="margin: 0; font-size: 16px; color: #111827;"><strong>Secure your site completely with <span style="color: #8b5cf6;">Age Verification Pro.</span></strong></p>
             <p style="margin: 5px 0 0; color: #4b5563; font-size: 14px;">Unlock strict Geo-Location targeting, Manual KYC ID Document Reviews, and product-specific WooCommerce age gates.</p>
         </div>
-        
-        <!-- Action Buttons -->
         <div style="display: flex; align-items: center; gap: 15px; margin-left: 20px; padding-right: 20px;">
             <a href="<?php echo $landing_url; ?>" class="button button-primary" style="background: #8b5cf6; border-color: #7c3aed; padding: 4px 16px;">Upgrade to Pro</a>
             <a href="#" class="avp-remind-later" style="text-decoration: none; color: #8b5cf6; font-size: 13px;">Remind me later</a>
@@ -777,38 +747,22 @@ function avp_pro_upsell_admin_notice() {
             });
             $('.avp-pro-notice').fadeOut(300);
         }
-
-        // Native WordPress "X" dismiss button click
-        $('.avp-pro-notice').on('click', '.notice-dismiss', function() {
-            dismissAvpNotice(false); // Dismiss permanently
-        });
-
-        // Custom "Remind me later" link click
-        $('.avp-remind-later').on('click', function(e) {
-            e.preventDefault();
-            dismissAvpNotice(true); // Snooze for 7 days
-        });
+        $('.avp-pro-notice').on('click', '.notice-dismiss', function() { dismissAvpNotice(false); });
+        $('.avp-remind-later').on('click', function(e) { e.preventDefault(); dismissAvpNotice(true); });
     });
     </script>
     <?php
 }
 
-// AJAX Handler for Dismissing the Notice
 add_action( 'wp_ajax_avp_dismiss_pro_notice', 'avp_handle_dismiss_pro_notice' );
 function avp_handle_dismiss_pro_notice() {
     check_ajax_referer( 'avp_dismiss_notice', 'nonce' );
-    
     if ( ! current_user_can( 'manage_options' ) ) wp_send_json_error();
-
     $user_id = get_current_user_id();
-
     if ( isset( $_POST['remind_later'] ) && $_POST['remind_later'] === '1' ) {
-        // Remind them again in 7 days
         update_user_meta( $user_id, 'avp_pro_notice_dismissed_until', time() + ( 7 * DAY_IN_SECONDS ) );
     } else {
-        // Dismiss permanently
         update_user_meta( $user_id, 'avp_pro_notice_dismissed', '1' );
     }
-
     wp_send_json_success();
 }

@@ -4,7 +4,7 @@ Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,6 +31,9 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 ### 🚀 Pro Features Available Now!
 
 * **Manual Identity Verification (KYC):** Enforce strict compliance by requiring users to upload a photo of their ID (NID, Passport, Driver's License) alongside their Date of Birth. Admins receive beautiful HTML email notifications with attachments and can review/approve users via a backend Lightbox. Approvals send a "Magic Link" that instantly grants the user access!
+* **Strict Anti-Bypass Lockout (Underage Honeypot):** Stop teenagers from simply clicking "Back" and faking their age. Failed age checks instantly drop a 24-hour cookie and IP-based lockout to physically block underage users from returning.
+* **Frictionless Inline WooCommerce Checkout:** Hate homepage popups? Embed the age verification directly into your WooCommerce checkout page. Customers can browse your store freely, but the payment form remains completely locked until their age is verified.
+* **Secure Legal Vault & ID Watermarking:** Automatically stamp uploaded IDs with your site name and the current date to prevent reuse. Documents are safely moved to a hidden, `.htaccess`-protected vault for secure legal compliance storage.
 * **Geo-Location & Country-Based Rules:** Set different minimum ages per country (e.g., US:21, UK:18) and completely block or redirect visitors from specific countries or illegal US states.
 * **Advanced WooCommerce Integrations:** Apply the age gate strictly to specific product categories or product IDs, protect cart/checkout stages, and automatically bypass verification for past verified customers.
 * **Premium Design & Templates:** Instantly apply 1-click aesthetic themes (Winery, Cyber Vape, Minimalist CBD), pick custom Google Fonts, and add full-screen background images or looping MP4 background videos.
@@ -76,6 +79,11 @@ Yes, it is translation-ready and supports any language.
 
 == Changelog ==
 
+= 1.1.5 =
+* Tweak: Reorganized the admin dashboard to move heavy Pro modules (Identity, Analytics, Compliance) into dedicated sidebar submenus for a much cleaner workspace.
+* Tweak: Optimized mobile responsiveness and added native internal scrolling for the popup UI on smaller screens (iPhone SE, etc.).
+* Pro: Added full architecture support for Strict Anti-Bypass Lockouts (Underage Honeypot), Frictionless Inline WooCommerce Checkout, and Secure Document Vault with Auto-Watermarking.
+
 = 1.1.4 =
 * Bug Fix: Fixed a critical responsive layout issue on iOS (iPhone/Safari) where the Date of Birth calendar input would break out of its container and trigger unwanted screen auto-zooming.
 * Tweak: Streamlined the admin settings interface. When the Pro plugin is active, settings tabs intelligently merge into a unified "General" view for a cleaner workspace.
@@ -118,6 +126,9 @@ Yes, it is translation-ready and supports any language.
 * Cookie storage for verified users.
 
 == Upgrade Notice ==
+
+= 1.1.5 =
+Important updates to mobile scrolling responsiveness and dashboard organization, alongside new hooks for Pro features (Lockout, Inline Checkout, Secure Vault).
 
 = 1.1.4 =
 Crucial mobile responsiveness fixes for iOS Safari and admin interface improvements to support the new Manual KYC Identity module.
