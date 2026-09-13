@@ -3,8 +3,9 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.5
+Version: 1.1.6
 Requires at least: 5.0
+Tested up to: 7.1
 Requires PHP: 7.4
 Author: Yeasin
 Author URI: https://yeasinwp.com
@@ -14,6 +15,12 @@ Text Domain: advanced-age-verification-popup
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+// Load Plugin Text Domain for Translations
+add_action('plugins_loaded', 'avp_load_textdomain');
+function avp_load_textdomain() {
+    load_plugin_textdomain('advanced-age-verification-popup', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
 
 // Helper: Check if visitor is a Search Engine Crawler
 function avp_is_crawler() {
@@ -25,7 +32,7 @@ function avp_is_crawler() {
 // Enqueue Frontend Scripts and Styles
 add_action('wp_enqueue_scripts', 'avp_enqueue_assets');
 function avp_enqueue_assets() {
-    $plugin_version = '1.1.5';
+    $plugin_version = '1.1.6';
     wp_enqueue_style('avp-style', plugin_dir_url(__FILE__) . 'assets/css/style.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-css', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/flatpickr.min.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-theme-dark', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/themes/dark.css', array(), $plugin_version);
@@ -59,8 +66,21 @@ function avp_enqueue_assets() {
         }
         
         #avp-overlay {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
             padding: 15px !important; 
             box-sizing: border-box !important;
+            z-index: 2147483647 !important;
+            background-color: rgba(15, 23, 42, 0.95) !important;
+            pointer-events: auto !important;
+            isolation: isolate !important;
+        }
+        
+        #avp-popup, #avp-popup * {
+            pointer-events: auto !important;
         }
 
         #avp-popup {
@@ -126,7 +146,8 @@ function avp_admin_scripts($hook) {
 // Add Popup HTML
 add_action('wp_footer', 'avp_add_popup');
 function avp_add_popup() {
-    if ( isset($_COOKIE['age_verified']) && $_COOKIE['age_verified'] === 'yes' ) return;
+    // CACHE BYPASS: PHP cookie check removed. 
+    // The HTML will always render so caching plugins grab it, and script.js will handle hiding it.
 
     if ( get_option('avp_bypass_logged_in', '1') && is_user_logged_in() ) return;
     if ( get_option('avp_bypass_crawlers', '1') && avp_is_crawler() ) return;
@@ -239,7 +260,12 @@ add_filter( 'plugin_row_meta', 'avp_plugin_row_meta', 10, 2 );
 function avp_plugin_row_meta( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
         $site_link = '<a href="https://yeasinwp.com/plugin/advanced-age-verification-popup" target="_blank" aria-label="' . esc_attr__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '</a>';
+        
+        // Add Documentation Link
+        $docs_link = '<a href="https://yeasinwp.com/docs/advanced-age-verification-popup/Introduction-Installation" target="_blank" aria-label="' . esc_attr__( 'View Documentation', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Documentation', 'advanced-age-verification-popup' ) . '</a>';
+        
         $links[] = $site_link;
+        $links[] = $docs_link;
     }
     return $links;
 }

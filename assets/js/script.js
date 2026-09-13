@@ -13,6 +13,8 @@ if (document.cookie.indexOf(cookieName + '=yes') !== -1) {
         return;
     }
 
+    $('body').append($overlay);
+
     // Trigger smooth entrance animation
     setTimeout(function() {
         $overlay.removeClass('avp-hidden').addClass('avp-show');

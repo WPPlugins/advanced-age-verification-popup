@@ -3,8 +3,8 @@ Contributors: yeasin1
 Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.1.5
+Tested up to: 7.1
+Stable tag: 1.1.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,8 +15,12 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 
 **Advanced Age Verification Popup** is a powerful, lightweight, and heavily customizable WordPress plugin that allows you to add a modern age verification popup to your website. Ideal for websites selling age-restricted products like vaping supplies, alcohol, CBD, or adult content.
 
+📚 **Read the full documentation here:** https://yeasinwp.com/docs/advanced-age-verification-popup/Introduction-Installation
+
 ### Premium Key Features (100% Free)
 
+* **100% Cache Friendly:** Works flawlessly out-of-the-box with WP Rocket, LiteSpeed, W3 Total Cache, and Cloudflare. No complex configuration needed!
+* **Multilingual Support (WPML/Polylang):** Fully integrated with WPML and Polylang! Translate your custom titles, subtitles, and button text directly from your String Translation dashboard.
 * **Dynamic Minimum Age:** Set the required age to 18, 21, or any custom number.
 * **SEO Friendly (Crawler Bypass):** Automatically detects Googlebot, Bing, etc., and hides the popup so your SEO ranking is never negatively impacted!
 * **Multiple Verification Methods:** Choose between Yes/No Buttons, Date of Birth (Calendar), or Both.
@@ -69,15 +73,30 @@ No! Version 1.1.0 introduces a smart "Crawler Bypass" feature that prevents sear
 Yes! You can set a custom dynamic Minimum Age requirement directly in the General Settings tab.
 
 = Does this plugin support translations? =
-Yes, it is translation-ready and supports any language.
+Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Translate.
 
 == Screenshots ==
 
-1. Modern Age verification popup in action.
-2. Popup with Date of Birth calendar active.
-3. Clean, tabbed Admin settings page with Color Picker.
+1. Frontend Yes/No verification popup.
+2. Frontend Date of Birth verification calendar popup.
+3. Pro: Identity verification (KYC) document upload popup.
+4. Admin settings: Text and Images customization tab.
+5. Admin settings: Colors and Styling tab.
+6. Admin settings: Advanced configuration tab.
+7. Pro feature discovery and landing page inside the dashboard.
+8. Pro: Geo-Location and country-based targeting rules.
+9. Pro: WooCommerce inline checkout and product category rules.
+10. Pro: Premium design themes and templates.
+11. Pro: Strict security and anti-bypass lockout settings.
+12. Pro: Compliance audit logging and secure legal vault.
 
 == Changelog ==
+
+= 1.1.6 =
+* Bug Fix: 100% Cache Compatibility! Moved the cookie check to client-side JavaScript so the popup works flawlessly with WP Rocket, LiteSpeed, and Cloudflare out of the box.
+* Tweak: Maxed out the popup's z-index to ensure it always sits on top of aggressive cookie banners and chat widgets.
+* New Feature: 100% WPML & Polylang Compatibility! Added a `wpml-config.xml` file and text domain loading so you can easily translate your custom admin settings (titles, buttons) directly from your String Translation dashboard.
+* Tweak: Added interactive "Feature Discovery" premium blur tabs to the settings panel to preview Pro capabilities.
 
 = 1.1.5 =
 * Tweak: Reorganized the admin dashboard to move heavy Pro modules (Identity, Analytics, Compliance) into dedicated sidebar submenus for a much cleaner workspace.
@@ -112,7 +131,7 @@ Yes, it is translation-ready and supports any language.
 * Tweak: Replaced browser alerts with inline smooth error messages.
 * Tweak: Added native WordPress Media Uploader for the logo.
 * Tweak: Organized backend settings into clean navigational tabs.
-* Compatibility: Tested up to WordPress 7.0 and requires PHP 7.4.
+* Compatibility: Tested up to WordPress 7.1 and requires PHP 7.4.
 
 = 1.0.1 =
 * Compatibility update for WordPress 7.0.
@@ -127,20 +146,8 @@ Yes, it is translation-ready and supports any language.
 
 == Upgrade Notice ==
 
+= 1.1.6 =
+Crucial update to fix conflicts with caching plugins (WP Rocket, LiteSpeed), aggressive cookie banners, and introduces official support for WPML and Polylang multilingual plugins. Please update to ensure your age gate runs flawlessly!
+
 = 1.1.5 =
 Important updates to mobile scrolling responsiveness and dashboard organization, alongside new hooks for Pro features (Lockout, Inline Checkout, Secure Vault).
-
-= 1.1.4 =
-Crucial mobile responsiveness fixes for iOS Safari and admin interface improvements to support the new Manual KYC Identity module.
-
-= 1.1.3 =
-Introduces a Pro roadmap landing page, new settings shortcuts, and caching compatibility improvements.
-
-= 1.1.1 =
-Minor update adding a review request widget to the settings page and optimizing WordPress repository assets.
-
-= 1.1.0 =
-Massive update! Introduces SEO Crawler Bypass, Custom Colors, Dynamic Minimum Age, and a completely modernized UI.
-
-= 1.0.1 =
-Updates minimum PHP requirement to 7.4 for WordPress 7.0 compatibility.
