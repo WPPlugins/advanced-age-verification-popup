@@ -4,7 +4,7 @@ Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -91,6 +91,12 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 12. Pro: Compliance audit logging and secure legal vault.
 
 == Changelog ==
+
+= 1.1.7 =
+* New Feature: Added seamless AJAX settings saving. Your configuration now saves instantly without page reloads, accompanied by a modern premium toast notification.
+* Tweak: Completely redesigned the internal Pro landing page to match the clean, modern SaaS aesthetic of the settings dashboard.
+* Tweak: Removed the "Support Development" sidebar widget to provide a cleaner, distraction-free interface.
+* Tweak: Updated external links to open safely in new tabs.
 
 = 1.1.6 =
 * Bug Fix: 100% Cache Compatibility! Moved the cookie check to client-side JavaScript so the popup works flawlessly with WP Rocket, LiteSpeed, and Cloudflare out of the box.
