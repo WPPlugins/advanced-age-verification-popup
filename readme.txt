@@ -1,10 +1,9 @@
 === Advanced Age Verification Popup ===
 Contributors: yeasin1
-Donate link: https://wise.com/pay/me/yeasinm6
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,8 +13,6 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 == Description ==
 
 **Advanced Age Verification Popup** is a powerful, lightweight, and heavily customizable WordPress plugin that allows you to add a modern age verification popup to your website. Ideal for websites selling age-restricted products like vaping supplies, alcohol, CBD, or adult content.
-
-📚 **Read the full documentation here:** https://yeasinwp.com/docs/advanced-age-verification-popup/Introduction-Installation
 
 ### Premium Key Features (100% Free)
 
@@ -92,6 +89,11 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 
 == Changelog ==
 
+= 1.1.8 =
+* Tweak: Re-engineered the core to allow the Pro version to function as a 100% standalone, independent plugin.
+* Tweak: Added smart fallback logic to prevent accidental redirect loops when switching between verification methods and plugin licenses.
+* Tweak: Minor UI layout adjustments to support wider monitors in the settings panel.
+
 = 1.1.7 =
 * New Feature: Added seamless AJAX settings saving. Your configuration now saves instantly without page reloads, accompanied by a modern premium toast notification.
 * Tweak: Completely redesigned the internal Pro landing page to match the clean, modern SaaS aesthetic of the settings dashboard.
@@ -151,6 +153,9 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 * Cookie storage for verified users.
 
 == Upgrade Notice ==
+
+= 1.1.8 =
+Update to 1.1.8 to ensure seamless compatibility with the new standalone Advanced Age Verification Pro version. 
 
 = 1.1.6 =
 Crucial update to fix conflicts with caching plugins (WP Rocket, LiteSpeed), aggressive cookie banners, and introduces official support for WPML and Polylang multilingual plugins. Please update to ensure your age gate runs flawlessly!

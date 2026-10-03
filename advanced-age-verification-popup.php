@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.7
+Version: 1.1.8
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Text Domain: advanced-age-verification-popup
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
-
+define( 'AVP_FREE_VERSION', '1.1.8' );
 // Load Plugin Text Domain for Translations
 add_action('plugins_loaded', 'avp_load_textdomain');
 function avp_load_textdomain() {
@@ -32,7 +32,7 @@ function avp_is_crawler() {
 // Enqueue Frontend Scripts and Styles
 add_action('wp_enqueue_scripts', 'avp_enqueue_assets');
 function avp_enqueue_assets() {
-    $plugin_version = '1.1.7';
+    $plugin_version = AVP_FREE_VERSION;
     wp_enqueue_style('avp-style', plugin_dir_url(__FILE__) . 'assets/css/style.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-css', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/flatpickr.min.css', array(), $plugin_version);
     wp_enqueue_style('flatpickr-theme-dark', plugin_dir_url(__FILE__) . 'assets/lib/flatpickr/themes/dark.css', array(), $plugin_version);
@@ -128,6 +128,9 @@ function avp_enqueue_assets() {
             font-size: 16px !important; 
             margin: 0 !important;
         }
+        
+        /* Fixes the calendar opening behind the overlay */
+        .flatpickr-calendar { z-index: 2147483647 !important; } 
     ";
     wp_add_inline_style('avp-style', $custom_css);
 }
@@ -143,8 +146,8 @@ function avp_admin_scripts($hook) {
     wp_enqueue_script('wp-color-picker');
 
     // NEW: Enqueue custom AJAX scripts and styles
-    wp_enqueue_style('avp-admin-ajax', plugin_dir_url(__FILE__) . 'assets/css/admin-ajax.css', array(), '1.1.6');
-    wp_enqueue_script('avp-admin-ajax', plugin_dir_url(__FILE__) . 'assets/js/admin-ajax.js', array('jquery'), '1.1.6', true);
+    wp_enqueue_style('avp-admin-ajax', plugin_dir_url(__FILE__) . 'assets/css/admin-ajax.css', array(), AVP_FREE_VERSION);
+    wp_enqueue_script('avp-admin-ajax', plugin_dir_url(__FILE__) . 'assets/js/admin-ajax.js', array('jquery'), AVP_FREE_VERSION, true);
     
     // Pass AJAX URL and Nonce to JavaScript
     wp_localize_script('avp-admin-ajax', 'avpAjaxData', array(
@@ -226,6 +229,25 @@ function avp_add_popup() {
             </div>
         </div>
     </div>
+    <script>
+            jQuery(document).ready(function($) {
+                var $overlay = $('#avp-overlay');
+                
+                // Only lock if the popup is actually present and visible on load
+                if ($overlay.length > 0 && $overlay.css('display') !== 'none') {
+                    $('html, body').css({ 'overflow': 'hidden', 'height': '100vh' });
+                    
+                    // Bulletproof check to release the scroll lock
+                    var avpScrollUnlocker = setInterval(function() {
+                        // Check if it's hidden by display, opacity, or a hidden class
+                        if (!$overlay.is(':visible') || $overlay.css('opacity') < 0.1 || $overlay.hasClass('avp-hidden')) {
+                            $('html, body').css({ 'overflow': '', 'height': '' });
+                            clearInterval(avpScrollUnlocker);
+                        }
+                    }, 100);
+                }
+            });
+        </script>
     <?php
 }
 
@@ -287,6 +309,12 @@ function avp_settings_page() {
     $redirect_url = get_option('avp_redirect_url', 'https://google.com');
     $cookie_duration = get_option('avp_cookie_duration', 30);
     $method = get_option('avp_verification_method', 'yesno');
+
+// NEW: Prevent redirect lockout if a user deactivates Pro while a Pro feature is saved
+if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
+    $method = 'yesno'; 
+}
+    
     $min_age = get_option('avp_min_age', 18);
     $bypass_logged_in = get_option('avp_bypass_logged_in', '1');
     $bypass_crawlers = get_option('avp_bypass_crawlers', '1');
@@ -396,7 +424,7 @@ function avp_settings_page() {
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                 </div>
                 <div>
-                    <h1 class="avp-brand-title">Advanced Age Verification <span class="avp-badge-free">Free v1.1.6</span></h1>
+                    <h1 class="avp-brand-title">Advanced Age Verification <span class="avp-badge-free">Free v<?php echo esc_html( AVP_FREE_VERSION ); ?></span></h1>
                     <p class="avp-brand-subtitle">Configure compliance settings, verification rules, and visual aesthetics.</p>
                 </div>
             </div>
@@ -441,10 +469,10 @@ function avp_settings_page() {
                             <div class="avp-field-group">
                                 <label class="avp-field-label"><?php esc_html_e( 'Verification Method', 'advanced-age-verification-popup' ); ?></label>
                                 <select name="avp_verification_method" id="avp_verification_method" class="avp-select">
-                                    <option value="yesno" <?php selected( get_option('avp_verification_method'), 'yesno' ); ?>><?php esc_html_e( 'Yes / No Action Buttons', 'advanced-age-verification-popup' ); ?></option>
-                                    <option value="dob" <?php selected( get_option('avp_verification_method'), 'dob' ); ?>><?php esc_html_e( 'Date of Birth (Flatpickr Calendar)', 'advanced-age-verification-popup' ); ?></option>
-                                    <option value="face_id" <?php selected( get_option('avp_verification_method'), 'face_id' ); ?>><?php esc_html_e( 'Manual ID Document Upload (Pro)', 'advanced-age-verification-popup' ); ?></option>
-                                </select>
+    <option value="yesno" <?php selected( $method, 'yesno' ); ?>><?php esc_html_e( 'Yes / No Action Buttons', 'advanced-age-verification-popup' ); ?></option>
+    <option value="dob" <?php selected( $method, 'dob' ); ?>><?php esc_html_e( 'Date of Birth (Flatpickr Calendar)', 'advanced-age-verification-popup' ); ?></option>
+    <option value="face_id" <?php selected( $method, 'face_id' ); ?>><?php esc_html_e( 'Manual ID Document Upload (Pro)', 'advanced-age-verification-popup' ); ?></option>
+</select>
                             </div>
 
                             <?php if ( $is_pro_active ) : ?>
