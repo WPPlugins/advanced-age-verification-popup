@@ -3,7 +3,7 @@ Contributors: yeasin1
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,17 +31,37 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 
 ### 🚀 Pro Features Available Now!
 
-* **Manual Identity Verification (KYC):** Enforce strict compliance by requiring users to upload a photo of their ID (NID, Passport, Driver's License) alongside their Date of Birth. Admins receive beautiful HTML email notifications with attachments and can review/approve users via a backend Lightbox. Approvals send a "Magic Link" that instantly grants the user access!
-* **Strict Anti-Bypass Lockout (Underage Honeypot):** Stop teenagers from simply clicking "Back" and faking their age. Failed age checks instantly drop a 24-hour cookie and IP-based lockout to physically block underage users from returning.
-* **Frictionless Inline WooCommerce Checkout:** Hate homepage popups? Embed the age verification directly into your WooCommerce checkout page. Customers can browse your store freely, but the payment form remains completely locked until their age is verified.
-* **Secure Legal Vault & ID Watermarking:** Automatically stamp uploaded IDs with your site name and the current date to prevent reuse. Documents are safely moved to a hidden, `.htaccess`-protected vault for secure legal compliance storage.
-* **Geo-Location & Country-Based Rules:** Set different minimum ages per country (e.g., US:21, UK:18) and completely block or redirect visitors from specific countries or illegal US states.
-* **Advanced WooCommerce Integrations:** Apply the age gate strictly to specific product categories or product IDs, protect cart/checkout stages, and automatically bypass verification for past verified customers.
-* **Premium Design & Templates:** Instantly apply 1-click aesthetic themes (Winery, Cyber Vape, Minimalist CBD), pick custom Google Fonts, and add full-screen background images or looping MP4 background videos.
-* **Terms & Conditions Compliance:** Force visitors to check a mandatory terms/privacy agreement box before they are allowed to verify and enter the website.
-* **Legal Audit Trail Logging:** Securely log the IP addresses, timestamps, and countries of successful entries into a lightweight custom database table, complete with 1-click CSV exporting for state audits.
-* **Analytics & Marketing Pixels:** Track views, passes, and drop-off rates on an interactive Chart.js dashboard, and fire native conversion events directly into GA4 and Meta Pixel for razor-sharp ad retargeting.
-* **Developer & Agency Tools:** Export your perfect settings configuration into a clean JSON file to deploy instantly on other client sites, and customize cookie prefixes to easily bypass aggressive server caching.
+Take your store to the next level. Get maximum legal protection, fraud prevention, and seamless WooCommerce conversion tools.
+
+* **🌍 Geo-Location & Country Rules:**
+  * **Targeted Display:** Only show the age gate to visitors from specific countries.
+  * **Dynamic Country Rules:** Automatically require different minimum ages based on the user's region (e.g., US:21, UK:18).
+  * **Strict Geo-Fencing:** Instantly block or redirect users attempting to access from illegal states or restricted countries.
+
+* **🛒 WooCommerce Integrations:**
+  * **Display Scope:** Lock the entire site, protect specific product categories, or restrict only the checkout form.
+  * **Conversion Soft Gating:** Let customers browse freely; only show the age gate when they click "Add to Cart".
+  * **B2B & Shipping Locks:** Auto-bypass verified wholesalers and automatically tag WooCommerce orders for Adult Signature delivery.
+
+* **🎨 Design & Themes:**
+  * **Pre-made Aesthetics:** Apply 1-click premium templates designed for Vape, Wine, and CBD industries.
+  * **Visual Controls:** Customize Google Fonts, border radius, frosted glass blur intensity, and entrance animations.
+  * **Media Backgrounds:** Add highly immersive full-screen background images or silent, looping MP4 videos.
+
+* **🔒 Security & Lockout:**
+  * **Strict Anti-Bypass:** Stop teenagers from hitting "Back" to fake their age. Cache-proof IP bans physically block underage users.
+  * **Fraud Protection:** Actively block Inspect Element tools and enforce a maximum realistic age limit (e.g., block 100+ year olds).
+  * **Bot CAPTCHA:** Automatically secure the gate against spam bots using silent Cloudflare Turnstile or reCAPTCHA v3.
+
+* **🪪 Identity Moderation (KYC):**
+  * **Document Uploads:** Enforce strict compliance by requiring users to securely upload a Photo ID alongside their Date of Birth.
+  * **Moderation Queue:** Review, approve, or instantly auto-shred submissions from a beautifully organized backend Lightbox.
+  * **AI Auto-Verification:** Connect Stripe Identity or Veriff API keys to instantly scan faces and auto-approve documents.
+
+* **📈 Analytics Dashboard:**
+  * **Traffic & Trends:** Visualize your views, passes, and drop-off rates on interactive Chart.js graphs across custom date ranges.
+  * **Deep Diagnostics:** View performance breakdowns by Device (Mobile vs. Desktop) and pinpoint geographic drop-offs.
+  * **Marketing Pixels:** Automatically push `age_gate_passed` conversion events directly to Google Analytics 4 and Meta Pixel.
 
 ### Use Cases
 
@@ -61,7 +81,7 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 == Frequently Asked Questions ==
 
 = Does it work with WooCommerce? =
-Yes, the plugin works perfectly on all pages, including WooCommerce shop, cart, and checkout pages.
+Yes, the plugin works perfectly on all pages, including WooCommerce shop, cart, and checkout pages. The Pro version offers even deeper integration like Soft Gating and Category restrictions.
 
 = Will this popup hurt my SEO? =
 No! Version 1.1.0 introduces a smart "Crawler Bypass" feature that prevents search engines (like Googlebot) from seeing the popup, ensuring your site gets indexed correctly.
@@ -88,6 +108,12 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 12. Pro: Compliance audit logging and secure legal vault.
 
 == Changelog ==
+
+= 1.1.9 =
+* Major UI Update: Overhauled the entire admin dashboard with a modern, responsive, 1280px full-width SaaS layout.
+* Tweak: Added a sleek, horizontal scrollable mobile navigation menu for the settings tabs.
+* Tweak: Redesigned the "Upgrade to Pro" landing page and sidebar to perfectly align with modern design standards.
+* Tweak: Blocked intrusive third-party admin notices from cluttering the plugin settings page.
 
 = 1.1.8 =
 * Tweak: Re-engineered the core to allow the Pro version to function as a 100% standalone, independent plugin.
@@ -147,12 +173,11 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 
 = 1.0 =
 * Initial release.
-* Added Yes/No verification.
-* Added Date of Birth verification with Flatpickr.
-* Customizable settings in WordPress admin.
-* Cookie storage for verified users.
 
 == Upgrade Notice ==
+
+= 1.1.9 =
+Update to 1.1.9 to receive the brand new, mobile-optimized 1280px SaaS dashboard UI and horizontal navigation tabs.
 
 = 1.1.8 =
 Update to 1.1.8 to ensure seamless compatibility with the new standalone Advanced Age Verification Pro version. 

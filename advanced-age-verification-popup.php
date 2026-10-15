@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.8
+Version: 1.1.9
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Text Domain: advanced-age-verification-popup
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
-define( 'AVP_FREE_VERSION', '1.1.8' );
+define( 'AVP_FREE_VERSION', '1.1.9' );
 // Load Plugin Text Domain for Translations
 add_action('plugins_loaded', 'avp_load_textdomain');
 function avp_load_textdomain() {
@@ -328,28 +328,58 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
     ?>
     <style>
         /* Modern Admin Dashboard Styling */
-        .avp-dashboard-container { max-width: 100%; padding-right: 20px; margin: 20px 0 0 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; color: #0f172a; }
+        .avp-dashboard-container { max-width: 1280px; padding-right: 20px; margin: 20px auto 0 auto; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         
         /* Header Banner */
-        .avp-admin-header { display: flex; align-items: center; justify-content: space-between; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 32px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-        .avp-admin-brand { display: flex; align-items: center; gap: 16px; }
-        .avp-brand-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25); }
-        .avp-brand-title { margin: 0; font-size: 22px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; }
-        .avp-brand-subtitle { margin: 4px 0 0 0; font-size: 14px; color: #64748b; }
-        .avp-badge-free { background: #e0e7ff; color: #4338ca; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .avp-admin-header { display: flex; align-items: flex-start; justify-content: space-between; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px 32px; margin-bottom: 30px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 20px; }
+        .avp-admin-brand { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+        .avp-brand-icon { width: 48px; height: 48px; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25); flex-shrink: 0; }
+        .avp-brand-title { margin: 0; font-size: 22px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .avp-brand-subtitle { margin: 4px 0 0 0; font-size: 14px; color: #64748b; line-height: 1.5; }
+        .avp-badge-free { background: #e0e7ff; color: #4338ca; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
         
         .avp-header-actions { display: flex; align-items: center; gap: 12px; }
-        .avp-header-link { color: #64748b; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; transition: all 0.2s ease; }
+        .avp-header-link { color: #64748b; font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; transition: all 0.2s ease; white-space: nowrap; }
         .avp-header-link:hover { color: #4f46e5; border-color: #c7d2fe; background: #f8fafc; }
         
         /* Dashboard Grid Layout */
-        .avp-admin-wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-        .avp-admin-main { flex: 1; min-width: 0; }
+        .avp-admin-wrap { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: center; }
+        .avp-admin-main { flex: 1; min-width: 300px; max-width: 100%; }
+        .avp-admin-sidebar { width: 100%; max-width: 380px; flex-shrink: 0; }
+        
+        /* Sidebar Styling Updates */
         .avp-admin-sidebar { width: 340px; flex-shrink: 0; }
+        .avp-sidebar-card { 
+            background: #ffffff; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            padding: 24px; 
+            margin-bottom: 24px; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02); 
+            transition: all 0.2s ease;
+        }
+        .avp-sidebar-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+        }
+        .avp-btn-sidebar { 
+            display: block; 
+            width: 100%; 
+            text-decoration: none; 
+            padding: 12px 18px; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            box-sizing: border-box; 
+            transition: all 0.2s ease; 
+        }
+        .avp-btn-sidebar:hover {
+            transform: translateY(-1px);
+        }
         
         /* Segmented Pill Navigation Tabs */
-        .avp-segmented-nav { display: inline-flex; gap: 6px; background: #f1f5f9; padding: 6px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px; }
-        .avp-segmented-nav .nav-tab { border: none !important; background: transparent !important; color: #64748b !important; font-size: 15px !important; font-weight: 600 !important; padding: 10px 22px !important; border-radius: 8px !important; margin: 0 !important; transition: all 0.2s ease !important; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .avp-segmented-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; gap: 6px; background: #f1f5f9; padding: 6px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 30px; max-width: 100%; }
+        .avp-segmented-nav::-webkit-scrollbar { display: none; }
+        .avp-segmented-nav .nav-tab { flex-shrink: 0; white-space: nowrap; border: none !important; background: transparent !important; color: #64748b !important; font-size: 15px !important; font-weight: 600 !important; padding: 10px 22px !important; border-radius: 8px !important; margin: 0 !important; transition: all 0.2s ease !important; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
         .avp-segmented-nav .nav-tab:hover { color: #0f172a !important; background: rgba(255,255,255,0.6) !important; }
         .avp-segmented-nav .nav-tab-active { background: #ffffff !important; color: #4f46e5 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04) !important; }
         .avp-segmented-nav .nav-tab-pro { color: #8b5cf6 !important; font-weight: 700 !important; }
@@ -405,7 +435,7 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
         .avp-sidebar-card h3 { margin: 0 0 10px 0; font-size: 18px; font-weight: 700; color: #0f172a; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .avp-sidebar-card p { font-size: 14px; color: #64748b; margin: 0 0 20px 0; line-height: 1.6; }
         
-        .avp-btn-sidebar { display: block; width: 100%; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; box-sizing: border-box; transition: all 0.2s ease; }
+        .avp-btn-sidebar { display: block; width: 100%; text-decoration: none; padding: 12px 18px; border-radius: 8px; font-weight: 600; font-size: 14px; font-family: 'Inter', sans-serif; box-sizing: border-box; transition: all 0.2s ease; }
         .avp-btn-donate { background: #0284c7; color: #fff; }
         .avp-btn-donate:hover { background: #0369a1; color: #fff; }
         .avp-btn-review { background: #f59e0b; color: #fff; }
@@ -667,14 +697,76 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
             <!-- Sidebar Widgets -->
             <div class="avp-admin-sidebar">
 
-                <div class="avp-sidebar-card">
-                    <h3>
-                        <svg width="22" height="22" fill="none" stroke="#f59e0b" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
-                        Leave a Review
-                    </h3>
-                    <p>Enjoying the plugin? Please leave a 5-star rating on WordPress.org to help us reach more store owners.</p>
-                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-sidebar avp-btn-review">Rate 5-Stars on WP.org ⭐</a>
+                <!-- Upgrade to Pro Card -->
+                <div class="avp-sidebar-card avp-pro-card" style="border-left: 4px solid #8b5cf6; text-align: left; background: #ffffff;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                        <span style="background: #f3e8ff; color: #8b5cf6; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; border: 1px solid #e9d5ff; text-transform: uppercase;">Unlock Everything</span>
+                        <span style="font-size: 12px; font-weight: 600; color: #10b981;">Pro Active</span>
+                    </div>
+
+                    <h3 style="text-align: left; margin: 0 0 8px 0; font-size: 18px; color: #0f172a;">Upgrade to Pro 🚀</h3>
+                    <p style="text-align: left; font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">Get maximum legal protection, fraud prevention, and seamless WooCommerce conversion tools.</p>
+
+                    <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 13px; color: #334155; line-height: 1.8;">
+                        <li style="display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>Geo-Location & Country Rules</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Targeted Display, Country Rules, Strict Geo-Fencing.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>WooCommerce Integrations</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Display Scope, Soft Gating, B2B Bypass, Shipping Lock.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>Design & Themes</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Pre-made aesthetics, Visual Themes, Entrance Animations.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>Security & Lockout</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Strict Anti-Bypass, Brute Force Protection, Bot CAPTCHA.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>Identity Moderation (KYC)</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Document Uploads, Moderation Queue, AI Verification.</span>
+                            </div>
+                        </li>
+                        <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <div>
+                                <strong>Analytics Dashboard</strong><br>
+                                <span style="font-size: 12px; color: #64748b;">Drop-off rates, Device Breakdown, Marketing Pixels (GA4/Meta).</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-btn-sidebar" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%); color: #fff; text-align: center; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);">Get Pro Today →</a>
                 </div>
+
+                <!-- Review Card -->
+                <div class="avp-sidebar-card avp-review-card" style="text-align: center; background: #ffffff;">
+                    <div style="background: #fffbeb; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 1px solid #fef3c7;">
+                        <svg width="24" height="24" fill="#f59e0b" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+
+                    <h3 style="margin: 0 0 6px 0; font-size: 17px; color: #0f172a;">Leave a Review</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">Enjoying the plugin? Please leave a 5-star rating on WordPress.org to help us reach more store owners.</p>
+
+                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-sidebar avp-btn-review" style="background: #f59e0b; color: #ffffff; text-align: center; font-weight: 600;">Rate 5-Stars on WP.org ⭐</a>
+                </div>
+
             </div>
         </div>
     </div>
@@ -801,98 +893,135 @@ function avp_register_settings() {
 function avp_pro_landing_page_html() {
     ?>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
         .notice, .updated, .error, .update-nag, .is-dismissible { display: none !important; }
         #wpbody-content > .notice { display: none !important; }
 
-        /* Modern Dashboard Container */
-        .avp-dashboard-container { max-width: 100%; padding-right: 20px; margin: 20px 0 0 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; color: #0f172a; }
+        .avp-pro-container { max-width: 1140px; margin: 40px auto; font-family: 'Inter', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; color: #0f172a; padding: 0 20px; }
         
-        /* Pro Hero Banner */
-        .avp-pro-hero { background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%); border-radius: 12px; padding: 56px 40px; margin-bottom: 30px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; color: #fff; position: relative; overflow: hidden; border: 1px solid #334155; }
-        .avp-pro-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%); pointer-events: none; }
-        .avp-pro-hero h1 { color: #ffffff; font-size: 34px; font-weight: 800; margin: 0 0 16px 0; position: relative; z-index: 1; letter-spacing: -0.5px; }
-        .avp-pro-hero p { font-size: 16px; color: #94a3b8; max-width: 650px; margin: 0 auto 32px auto; line-height: 1.6; position: relative; z-index: 1; }
+        /* Hero Banner */
+        .avp-pro-hero { background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%); border-radius: 24px; padding: 80px 40px; text-align: center; color: #fff; margin-bottom: 40px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.2); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .avp-pro-hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 50%); pointer-events: none; }
+        .avp-pro-hero h1 { color: #ffffff; font-size: 42px; font-weight: 800; margin: 0 0 20px 0; position: relative; z-index: 1; letter-spacing: -1px; }
+        .avp-pro-hero p { font-size: 18px; color: #94a3b8; max-width: 700px; margin: 0 auto 36px auto; line-height: 1.6; position: relative; z-index: 1; font-weight: 400; }
         
-        /* Premium Button */
-        .avp-pro-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); color: #fff !important; padding: 14px 36px; font-size: 16px; font-weight: 600; border-radius: 8px; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25); position: relative; z-index: 1; }
-        .avp-pro-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35); }
-        .avp-pro-btn-dark { background: #0f172a; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
-        .avp-pro-btn-dark:hover { background: #1e293b; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); }
-
-        /* Features Grid */
-        .avp-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 30px; }
-        .avp-feature-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: all 0.2s ease; }
-        .avp-feature-card:hover { border-color: #cbd5e1; box-shadow: 0 8px 24px rgba(0,0,0,0.04); transform: translateY(-2px); }
-        .avp-feature-icon { width: 52px; height: 52px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .avp-feature-card h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: #0f172a; }
+        .avp-pro-btn { display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: #fff !important; padding: 16px 40px; font-size: 16px; font-weight: 600; border-radius: 12px; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 10px 20px -5px rgba(139, 92, 246, 0.4); position: relative; z-index: 1; }
+        .avp-pro-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 25px -5px rgba(139, 92, 246, 0.5); }
+        
+        /* Premium Features Grid */
+        .avp-features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .avp-feature-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 32px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); transition: all 0.3s ease; display: flex; flex-direction: column; }
+        .avp-feature-card:hover { border-color: #cbd5e1; box-shadow: 0 12px 24px -8px rgba(0,0,0,0.06); transform: translateY(-4px); }
+        
+        .avp-feature-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); flex-shrink: 0; }
+        .avp-feature-card h3 { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: #0f172a; letter-spacing: -0.5px; }
         .avp-feature-card p { margin: 0; color: #64748b; line-height: 1.6; font-size: 14px; }
         
+        
+        /* Premium Feature Lists */
+        .avp-feature-list { list-style: none; padding: 0; margin: 20px 0 0 0; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+        .avp-feature-list li { margin-bottom: 14px; font-size: 13.5px; color: #64748b; line-height: 1.5; display: flex; align-items: flex-start; gap: 10px; }
+        .avp-feature-list li:last-child { margin-bottom: 0; }
+        .avp-feature-list li strong { color: #1e293b; font-weight: 600; display: block; margin-bottom: 2px; }
+        .avp-check-icon { color: #10b981; flex-shrink: 0; margin-top: 2px; font-size: 14px; font-weight: bold; }
+        
+        /* Icon Colors */
+        .ic-1 { background: #fef3c7; color: #d97706; }
+        .ic-2 { background: #fee2e2; color: #dc2626; }
+        .ic-3 { background: #e0e7ff; color: #4f46e5; }
+        .ic-4 { background: #dcfce7; color: #16a34a; }
+        .ic-5 { background: #f3e8ff; color: #9333ea; }
+        .ic-6 { background: #e0f2fe; color: #0284c7; }
+
         /* Footer CTA */
-        .avp-pro-footer { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 48px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.02); margin-bottom: 40px; }
-        .avp-pro-footer h2 { margin: 0 0 12px 0; font-size: 24px; font-weight: 700; color: #0f172a; }
-        .avp-pro-footer p { color: #64748b; font-size: 15px; margin-bottom: 28px; }
+        .avp-pro-footer { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 24px; padding: 56px 40px; text-align: center; }
+        .avp-pro-footer h2 { margin: 0 0 16px 0; font-size: 28px; font-weight: 800; color: #0f172a; letter-spacing: -0.5px; }
+        .avp-pro-footer p { color: #64748b; font-size: 16px; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        
+        @media (max-width: 768px) {
+            .avp-pro-hero { padding: 50px 20px; }
+            .avp-pro-hero h1 { font-size: 32px; }
+            .avp-features-grid { grid-template-columns: 1fr; }
+        }
     </style>
 
-    <div class="wrap avp-dashboard-container">
+    <div class="wrap avp-pro-container">
         
         <div class="avp-pro-hero">
-            <h1>Take Your Store to the Next Level</h1>
-            <p>Upgrade to Pro to unlock Manual KYC Identity Reviews, Strict Anti-Bypass Lockouts, Frictionless Inline WooCommerce Checkout, and beautiful premium templates.</p>
-            <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-pro-btn">Upgrade to Pro Today</a>
+            <h1>Upgrade Your Compliance Engine</h1>
+            <p>Ensure total legal protection with AI-powered Identity Verification, strict Geo-Location targeting, and frictionless WooCommerce conversion tools.</p>
+            <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-pro-btn">Get Pro Today</a>
         </div>
 
         <div class="avp-features-grid">
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">🪪</div>
-                <h3>Manual Identity Verification (KYC)</h3>
-                <p>Require visitors to upload government IDs, passports, or driver's licenses. Review submissions with backend Lightbox modals and approve via 1-click Magic Links.</p>
+                <div class="avp-feature-icon ic-4"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                <h3>Geo-Location & Country Rules</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Targeted Display</strong> Only show the age gate to visitors from specific countries.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Dynamic Country Rules</strong> Automatically require different minimum ages based on the user's region (e.g., US:21, UK:18).</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Strict Geo-Fencing</strong> Instantly block or redirect users attempting to access from illegal states or restricted countries.</div></li>
+                </ul>
             </div>
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">🔒</div>
-                <h3>Strict Anti-Bypass Lockout</h3>
-                <p>Stop teenagers from refreshing the page to fake their age. Failed age checks instantly drop a 24-hour cookie and IP-based lockout to physically block underage users.</p>
+                <div class="avp-feature-icon ic-3"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg></div>
+                <h3>WooCommerce Integrations</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Display Scope</strong> Lock the entire site, protect specific product categories, or restrict only the checkout form.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Conversion Soft Gating</strong> Let customers browse freely; only show the age gate when they click "Add to Cart".</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>B2B & Shipping Locks</strong> Auto-bypass verified wholesalers and automatically tag WooCommerce orders for Adult Signature delivery.</div></li>
+                </ul>
             </div>
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">🛒</div>
-                <h3>Inline WooCommerce Checkout</h3>
-                <p>Hate homepage popups? Embed the age verification directly into your WooCommerce checkout page. Customers browse freely, but the payment form remains completely locked.</p>
+                <div class="avp-feature-icon ic-6"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg></div>
+                <h3>Design & Themes</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Pre-made Aesthetics</strong> Apply 1-click premium templates designed for Vape, Wine, and CBD industries.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Visual Controls</strong> Customize Google Fonts, border radius, frosted glass blur intensity, and entrance animations.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Media Backgrounds</strong> Add highly immersive full-screen background images or silent, looping MP4 videos.</div></li>
+                </ul>
             </div>
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">🛡️</div>
-                <h3>Secure Vault & Watermarks</h3>
-                <p>Automatically stamp uploaded IDs with your site name and date to prevent reuse. Documents are safely moved to a hidden, .htaccess-protected vault for compliance.</p>
+                <div class="avp-feature-icon ic-2"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></div>
+                <h3>Security & Lockout</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Strict Anti-Bypass</strong> Stop teenagers from hitting "Back" to fake their age. Cache-proof IP bans physically block underage users.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Fraud Protection</strong> Actively block Inspect Element tools and enforce a maximum realistic age limit (e.g., block 100+ year olds).</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Bot CAPTCHA</strong> Automatically secure the gate against spam bots using silent Cloudflare Turnstile or reCAPTCHA v3.</div></li>
+                </ul>
             </div>
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">🌍</div>
-                <h3>Geo-Location & Targeting</h3>
-                <p>Set different age limits per country (e.g., US:21, UK:18). Instantly block access from strict states or entire countries to protect your business legally.</p>
+                <div class="avp-feature-icon ic-1"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path></svg></div>
+                <h3>Identity Moderation (KYC)</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Document Uploads</strong> Enforce strict compliance by requiring users to securely upload a Photo ID alongside their Date of Birth.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Moderation Queue</strong> Review, approve, or instantly auto-shred submissions from a beautifully organized backend Lightbox.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>AI Auto-Verification</strong> Connect Stripe Identity or Veriff API keys to instantly scan faces and auto-approve documents.</div></li>
+                </ul>
             </div>
+            
             <div class="avp-feature-card">
-                <div class="avp-feature-icon">⚖️</div>
-                <h3>Legal Audit Logging</h3>
-                <p>Protect your business. Log the IP, country, and timestamp of every verified visitor securely to a CSV-exportable database.</p>
+                <div class="avp-feature-icon ic-5"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg></div>
+                <h3>Analytics Dashboard</h3>
+                <ul class="avp-feature-list">
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Traffic & Trends</strong> Visualize your views, passes, and drop-off rates on interactive Chart.js graphs across custom date ranges.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Deep Diagnostics</strong> View performance breakdowns by Device (Mobile vs. Desktop) and pinpoint geographic drop-offs.</div></li>
+                    <li><span class="avp-check-icon">✓</span> <div><strong>Marketing Pixels</strong> Automatically push <code>age_gate_passed</code> conversion events directly to Google Analytics 4 and Meta Pixel.</div></li>
+                </ul>
             </div>
-            <div class="avp-feature-card">
-                <div class="avp-feature-icon">🎨</div>
-                <h3>Premium Aesthetics</h3>
-                <p>Unlock 1-click industry templates (Vape, Wine, CBD), custom Google Fonts, background images, and loopable MP4 video backgrounds.</p>
-            </div>
-            <div class="avp-feature-card">
-                <div class="avp-feature-icon">📈</div>
-                <h3>Analytics & Tracking</h3>
-                <p>Visualize your popup drop-off rate with an interactive chart. Automatically send 'Age Gate Passed' events to GA4 and Meta Pixel.</p>
-            </div>
-            <div class="avp-feature-card">
-                <div class="avp-feature-icon">🛠️</div>
-                <h3>Developer & Agency Tools</h3>
-                <p>Export your perfect setup as a JSON file and deploy it across client sites. Change cookie prefixes to bypass strict server caching.</p>
-            </div>
+
         </div>
 
         <div class="avp-pro-footer">
-            <h2>Ready to unlock these features?</h2>
-            <p>Ensure legal compliance and protect your business with Advanced Age Verification Pro.</p>
-            <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-pro-btn avp-pro-btn-dark">View Pricing & Details</a>
+            <h2>Ready to upgrade your store?</h2>
+            <p>Ensure legal compliance and completely protect your business.</p>
+            <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-pro-btn" style="background: #0f172a; box-shadow: none;">View Pricing & Details</a>
         </div>
 
     </div>
