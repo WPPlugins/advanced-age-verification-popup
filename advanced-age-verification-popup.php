@@ -3,7 +3,7 @@
 Plugin Name: Advanced Age Verification Popup
 Plugin URI: https://wordpress.org/plugins/advanced-age-verification-popup/
 Description: Adds an age verification popup for WooCommerce or adult sites with Yes/No and Date of Birth verification.
-Version: 1.1.9
+Version: 1.2.0
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -15,7 +15,7 @@ Text Domain: advanced-age-verification-popup
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
-define( 'AVP_FREE_VERSION', '1.1.9' );
+define( 'AVP_FREE_VERSION', '1.2.0' );
 // Load Plugin Text Domain for Translations
 add_action('plugins_loaded', 'avp_load_textdomain');
 function avp_load_textdomain() {
@@ -290,7 +290,7 @@ function avp_plugin_row_meta( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
         // UPDATED: URL
         $site_link = '<a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" aria-label="' . esc_attr__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Visit plugin site', 'advanced-age-verification-popup' ) . '</a>';
-        $docs_link = '<a href="https://yeasinwp.com/docs/advanced-age-verification-popup/Introduction-Installation" target="_blank" aria-label="' . esc_attr__( 'View Documentation', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Documentation', 'advanced-age-verification-popup' ) . '</a>';
+        $docs_link = '<a href="https://yeasinwp.com/docs/advanced-age-verification-pro?v=free" target="_blank" aria-label="' . esc_attr__( 'View Documentation', 'advanced-age-verification-popup' ) . '">' . esc_html__( 'Documentation', 'advanced-age-verification-popup' ) . '</a>';
         
         $links[] = $site_link;
         $links[] = $docs_link;
@@ -459,7 +459,7 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
                 </div>
             </div>
             <div class="avp-header-actions">
-                <a href="https://yeasinwp.com/docs/advanced-age-verification-popup/Introduction-Installation" target="_blank" class="avp-header-link">
+                <a href="https://yeasinwp.com/docs/advanced-age-verification-pro?v=free" target="_blank" class="avp-header-link">
                     <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
                     Documentation
                 </a>
@@ -692,6 +692,38 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
                         <button type="submit" class="button button-primary avp-btn-save"><?php esc_html_e('Save Changes', 'advanced-age-verification-popup'); ?></button>
                     </div>
                 </form>
+                
+                
+                <!-- More from Yeasin Section (Cross-Sells) -->
+                <div class="avp-more-plugins-section" style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #e2e8f0;">
+                    <h3 style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">More from Yeasin</h3>
+                    <p style="font-size: 14px; color: #64748b; margin: 0 0 24px 0;">Powerful plugins to secure, optimize, and grow your WordPress website.</p>
+                    
+                    <!-- CSS Grid for Future Plugins -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+                        
+                        <!-- Plugin Card: Geo-Blocker Pro -->
+                        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: all 0.3s ease;">
+                            <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+                                <div style="background: #e0f2fe; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg width="24" height="24" fill="none" stroke="#0284c7" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 700; color: #0f172a;">Yeasin Geo-Blocker Pro</h4>
+                                    <span style="background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; border: 1px solid #e2e8f0;">Security & Access</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 13px; color: #475569; margin: 0 0 20px 0; line-height: 1.6;">Take ultimate control of your website's traffic and security. Block or redirect users by location, dynamically show/hide content, and secure your WooCommerce checkout. From stopping VPN/Tor bots and API attacks to generating secure bypass links, get complete geo-protection with 100% MaxMind accuracy.</p>
+                            <div style="display: flex; gap: 10px;">
+                                <a href="https://wordpress.org/plugins/yeasin-geo-blocker/" target="_blank" class="button" style="text-align: center; flex: 1; padding: 5px 0;">Free Version</a>
+                                <a href="https://yeasinwp.com/plugin/yeasin-geo-blocker-pro" target="_blank" class="button button-primary" style="background: #0284c7; border-color: #0369a1; text-align: center; flex: 1; padding: 5px 0;">Get Pro</a>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                
             </div>
             
             <!-- Sidebar Widgets -->
@@ -701,7 +733,7 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
                 <div class="avp-sidebar-card avp-pro-card" style="border-left: 4px solid #8b5cf6; text-align: left; background: #ffffff;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
                         <span style="background: #f3e8ff; color: #8b5cf6; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; border: 1px solid #e9d5ff; text-transform: uppercase;">Unlock Everything</span>
-                        <span style="font-size: 12px; font-weight: 600; color: #10b981;">Pro Active</span>
+                        <span style="font-size: 12px; font-weight: 600; color: #f59e0b;">Premium ⭐</span>
                     </div>
 
                     <h3 style="text-align: left; margin: 0 0 8px 0; font-size: 18px; color: #0f172a;">Upgrade to Pro 🚀</h3>
@@ -709,42 +741,42 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
 
                     <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 13px; color: #334155; line-height: 1.8;">
                         <li style="display: flex; align-items: flex-start; gap: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>Geo-Location & Country Rules</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Targeted Display, Country Rules, Strict Geo-Fencing.</span>
                             </div>
                         </li>
                         <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>WooCommerce Integrations</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Display Scope, Soft Gating, B2B Bypass, Shipping Lock.</span>
                             </div>
                         </li>
                         <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>Design & Themes</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Pre-made aesthetics, Visual Themes, Entrance Animations.</span>
                             </div>
                         </li>
                         <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>Security & Lockout</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Strict Anti-Bypass, Brute Force Protection, Bot CAPTCHA.</span>
                             </div>
                         </li>
                         <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>Identity Moderation (KYC)</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Document Uploads, Moderation Queue, AI Verification.</span>
                             </div>
                         </li>
                         <li style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
-                            <span style="color: #10b981; font-weight: bold; margin-top: 2px;">✓</span> 
+                            <span style="color: #8b5cf6; font-weight: bold; margin-top: 2px;">✓</span> 
                             <div>
                                 <strong>Analytics Dashboard</strong><br>
                                 <span style="font-size: 12px; color: #64748b;">Drop-off rates, Device Breakdown, Marketing Pixels (GA4/Meta).</span>
@@ -754,6 +786,18 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
 
                     <a href="https://yeasinwp.com/plugin/advanced-age-verification-pro" target="_blank" class="avp-btn-sidebar" style="background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%); color: #fff; text-align: center; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25);">Get Pro Today →</a>
                 </div>
+                
+                <!-- Need Support Card -->
+                <div class="avp-sidebar-card" style="text-align: center; background: #ffffff;">
+                    <div style="background: #e0f2fe; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px auto; border: 1px solid #bae6fd;">
+                        <svg width="24" height="24" fill="none" stroke="#0ea5e9" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <h3 style="margin: 0 0 6px 0; font-size: 17px; color: #0f172a;">Need Support?</h3>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">Having trouble setting up your age gate? Our support team is here to help.</p>
+                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/" target="_blank" class="avp-btn-sidebar" style="background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; text-align: center; font-weight: 600;">Get Free Support</a>
+                </div>
+                
+                
 
                 <!-- Review Card -->
                 <div class="avp-sidebar-card avp-review-card" style="text-align: center; background: #ffffff;">
@@ -762,9 +806,9 @@ if ( ! function_exists( 'avp_pro_init' ) && $method === 'face_id' ) {
                     </div>
 
                     <h3 style="margin: 0 0 6px 0; font-size: 17px; color: #0f172a;">Leave a Review</h3>
-                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">Enjoying the plugin? Please leave a 5-star rating on WordPress.org to help us reach more store owners.</p>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">Enjoying the plugin? Please leave a review on WordPress.org to help us reach more store owners.</p>
 
-                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-sidebar avp-btn-review" style="background: #f59e0b; color: #ffffff; text-align: center; font-weight: 600;">Rate 5-Stars on WP.org ⭐</a>
+                    <a href="https://wordpress.org/support/plugin/advanced-age-verification-popup/reviews/#new-post" target="_blank" class="avp-btn-sidebar avp-btn-review" style="background: #f59e0b; color: #ffffff; text-align: center; font-weight: 600;">Rate Us on WordPress.org ⭐</a>
                 </div>
 
             </div>
@@ -1034,7 +1078,7 @@ function avp_pro_upsell_admin_notice() {
     if ( function_exists( 'avp_pro_init' ) ) return;
 
     $screen = get_current_screen();
-    if ( $screen && ! in_array( $screen->id, array( 'dashboard', 'plugins', 'toplevel_page_age-verification' ) ) ) {
+    if ( $screen && $screen->id !== 'toplevel_page_age-verification' ) {
         return;
     }
 

@@ -3,7 +3,7 @@ Contributors: yeasin1
 Tags: age verification, adult content, popup, age gate, woocommerce
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.1.9
+Stable tag: 1.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -33,7 +33,7 @@ Add an age verification popup with Yes/No and Date of Birth check for WooCommerc
 
 Take your store to the next level. Get maximum legal protection, fraud prevention, and seamless WooCommerce conversion tools.
 
-* **🌍 Geo-Location & Country Rules:**
+* **📍 Geo-Location & Country Rules:**
   * **Targeted Display:** Only show the age gate to visitors from specific countries.
   * **Dynamic Country Rules:** Automatically require different minimum ages based on the user's region (e.g., US:21, UK:18).
   * **Strict Geo-Fencing:** Instantly block or redirect users attempting to access from illegal states or restricted countries.
@@ -53,7 +53,7 @@ Take your store to the next level. Get maximum legal protection, fraud preventio
   * **Fraud Protection:** Actively block Inspect Element tools and enforce a maximum realistic age limit (e.g., block 100+ year olds).
   * **Bot CAPTCHA:** Automatically secure the gate against spam bots using silent Cloudflare Turnstile or reCAPTCHA v3.
 
-* **🪪 Identity Moderation (KYC):**
+* **🆔 Identity Moderation (KYC):**
   * **Document Uploads:** Enforce strict compliance by requiring users to securely upload a Photo ID alongside their Date of Birth.
   * **Moderation Queue:** Review, approve, or instantly auto-shred submissions from a beautifully organized backend Lightbox.
   * **AI Auto-Verification:** Connect Stripe Identity or Veriff API keys to instantly scan faces and auto-approve documents.
@@ -108,6 +108,13 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 12. Pro: Compliance audit logging and secure legal vault.
 
 == Changelog ==
+
+= 1.2.0 =
+* Major UX Update: Overhauled the admin sidebar with a modern SaaS layout, featuring a dedicated support widget and dynamic cross-sell grid.
+* UX Enhancement: Added a sticky "Save Changes" action button to the top header for faster workflow navigation.
+* Tweak: Redesigned the "Upgrade to Pro" card with unified premium purple styling and aesthetic branding.
+* Tweak: Restricted plugin admin notices strictly to the plugin's own settings page to completely prevent dashboard clutter.
+* Tweak: Updated all documentation and resource links to point to the new, comprehensive knowledge base.
 
 = 1.1.9 =
 * Major UI Update: Overhauled the entire admin dashboard with a modern, responsive, 1280px full-width SaaS layout.
@@ -175,6 +182,9 @@ Yes, it is translation-ready and officially supports WPML, Polylang, and Loco Tr
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Update to 1.2.0 for a cleaner admin dashboard experience, easier access to support, and faster settings configuration.
 
 = 1.1.9 =
 Update to 1.1.9 to receive the brand new, mobile-optimized 1280px SaaS dashboard UI and horizontal navigation tabs.
