@@ -1,0 +1,1342 @@
+# Copyright (C) 2026 Yeasin
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Advanced Age Verification Popup 1.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advanced-age-verification-popup\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-13 12:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Domain: advanced-age-verification-popup\n"
+
+#. Plugin Name of the plugin
+msgid "Advanced Age Verification Popup"
+msgstr ""
+
+#. Description of the plugin
+msgid "A fast, cache-friendly age verification popup for WordPress and WooCommerce with Yes / No buttons or a Day / Month / Year date-of-birth check."
+msgstr ""
+
+#. Author of the plugin
+msgid "Yeasin"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://yeasinwp.com"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://wordpress.org/plugins/advanced-age-verification-popup/"
+msgstr ""
+
+#: includes/settings.php:17
+msgid "Please verify your age"
+msgstr ""
+
+#: includes/settings.php:18
+msgid "You must be of legal age to enter this site."
+msgstr ""
+
+#: includes/settings.php:19
+msgid "I am 18 or older"
+msgstr ""
+
+#: includes/settings.php:20
+msgid "I am under 18"
+msgstr ""
+
+#: includes/settings.php:21
+msgid "WARNING: This website contains age-restricted content."
+msgstr ""
+
+#: includes/settings.php:53
+msgid "Emerald Night"
+msgstr ""
+
+#: includes/settings.php:53
+msgid "Deep navy & emerald"
+msgstr ""
+
+#: includes/settings.php:54
+msgid "Classic Dark"
+msgstr ""
+
+#: includes/settings.php:54
+msgid "Charcoal & signal red"
+msgstr ""
+
+#: includes/settings.php:55
+msgid "Royal"
+msgstr ""
+
+#: includes/settings.php:55
+msgid "Indigo & violet"
+msgstr ""
+
+#: includes/settings.php:56
+msgid "Clean Light"
+msgstr ""
+
+#: includes/settings.php:56
+msgid "White & ink black"
+msgstr ""
+
+#: includes/settings.php:57
+msgid "Gold"
+msgstr ""
+
+#: includes/settings.php:57
+msgid "Black & warm gold"
+msgstr ""
+
+#: includes/frontend.php:75
+msgid "Please select your date of birth."
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/frontend.php:77
+#, php-format
+msgid "You must be %d or older to enter."
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/frontend.php:78
+msgid "Preview: an under-age visitor would now be sent to your redirect page."
+msgstr ""
+
+#: includes/frontend.php:79 includes/admin.php:136 includes/admin.php:476
+msgid "Date of birth"
+msgstr ""
+
+#: includes/frontend.php:80
+msgid "Day"
+msgstr ""
+
+#: includes/frontend.php:81 includes/frontend.php:83 includes/admin.php:112
+msgid "Month"
+msgstr ""
+
+#: includes/frontend.php:82
+msgid "Year"
+msgstr ""
+
+#: includes/frontend.php:129 includes/admin.php:113
+msgid "OR"
+msgstr ""
+
+#: includes/frontend.php:135
+msgid "Select your date of birth"
+msgstr ""
+
+#: includes/frontend.php:137 includes/admin.php:111
+msgid "Verify Age"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/frontend.php:147
+#, php-format
+msgid "Remember me for %d day"
+msgid_plural "Remember me for %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin.php:13 includes/admin.php:14 includes/admin.php:415
+msgid "Age Verification"
+msgstr ""
+
+#: includes/admin.php:20
+msgid "Age Verification Settings"
+msgstr ""
+
+#: includes/admin.php:20 includes/admin.php:26 includes/admin.php:242 includes/admin.php:421
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:21 includes/admin.php:21 includes/admin.php:426 includes/admin.php:769
+msgid "Free vs Pro"
+msgstr ""
+
+#: includes/admin.php:27 includes/admin.php:246 includes/admin.php:268 includes/admin.php:787
+msgid "Get Pro"
+msgstr ""
+
+#: includes/admin.php:34
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin.php:35 includes/admin.php:738
+msgid "Support"
+msgstr ""
+
+#: includes/admin.php:103 includes/admin.php:657
+msgid "All changes saved"
+msgstr ""
+
+#: includes/admin.php:104
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/admin.php:105
+msgid "Saving…"
+msgstr ""
+
+#: includes/admin.php:106 includes/admin.php:870
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin.php:107
+msgid "Could not save. Please reload the page and try again."
+msgstr ""
+
+#: includes/admin.php:108
+msgid "You have unsaved changes."
+msgstr ""
+
+#: includes/admin.php:109
+msgid "Choose logo"
+msgstr ""
+
+#: includes/admin.php:110
+msgid "Use this image"
+msgstr ""
+
+#: includes/admin.php:114
+msgid "Remember me"
+msgstr ""
+
+#: includes/admin.php:115 includes/admin.php:133
+msgid "Custom"
+msgstr ""
+
+#: includes/admin.php:116
+msgid "Your own colours below"
+msgstr ""
+
+#: includes/admin.php:117
+msgid "Page created and selected. Click Save Changes to use it."
+msgstr ""
+
+#: includes/admin.php:118
+msgid "The page could not be created. Please try again."
+msgstr ""
+
+#: includes/admin.php:119
+msgid "Creating…"
+msgstr ""
+
+#: includes/admin.php:120 includes/admin.php:447
+msgid "Live"
+msgstr ""
+
+#: includes/admin.php:121 includes/admin.php:447 includes/admin.php:616
+msgid "Test mode"
+msgstr ""
+
+#: includes/admin.php:122 includes/admin.php:447
+msgid "Visitors see the gate"
+msgstr ""
+
+#: includes/admin.php:123 includes/admin.php:447
+msgid "Only administrators see the gate"
+msgstr ""
+
+#: includes/admin.php:126
+msgid "Age"
+msgstr ""
+
+#: includes/admin.php:127 includes/admin.php:406 includes/admin.php:711
+msgid "Design"
+msgstr ""
+
+#: includes/admin.php:128
+msgid "Go live"
+msgstr ""
+
+#: includes/admin.php:129 includes/admin.php:240
+msgid "Setup wizard"
+msgstr ""
+
+#: includes/admin.php:130
+msgid "Close"
+msgstr ""
+
+#: includes/admin.php:131
+msgid "Who is allowed in?"
+msgstr ""
+
+#: includes/admin.php:132
+msgid "Pick the legal age for your site and how visitors confirm it."
+msgstr ""
+
+#: includes/admin.php:134 includes/admin.php:475 includes/admin.php:677
+msgid "Yes / No buttons"
+msgstr ""
+
+#: includes/admin.php:135 includes/admin.php:475
+msgid "Fastest. Best for most sites."
+msgstr ""
+
+#: includes/admin.php:137
+msgid "Day / Month / Year picker. Stronger check for alcohol, vape & CBD stores."
+msgstr ""
+
+#: includes/admin.php:138 includes/admin.php:477
+msgid "Both"
+msgstr ""
+
+#: includes/admin.php:139
+msgid "Yes / No buttons with a date-of-birth option."
+msgstr ""
+
+#: includes/admin.php:140
+msgid "Need real ID checks or a different check per country?"
+msgstr ""
+
+#: includes/admin.php:141
+msgid "That's in Pro ↗"
+msgstr ""
+
+#: includes/admin.php:142
+msgid "Make it yours"
+msgstr ""
+
+#: includes/admin.php:143
+msgid "Choose a colour style and the words visitors will see."
+msgstr ""
+
+#: includes/admin.php:144 includes/admin.php:553
+msgid "Title"
+msgstr ""
+
+#: includes/admin.php:145 includes/admin.php:554
+msgid "Subtitle"
+msgstr ""
+
+#: includes/admin.php:146 includes/admin.php:555
+msgid "Enter button"
+msgstr ""
+
+#: includes/admin.php:147 includes/admin.php:556
+msgid "Exit button"
+msgstr ""
+
+#: includes/admin.php:148
+msgid "Rules & go live"
+msgstr ""
+
+#: includes/admin.php:149
+msgid "How long visitors stay verified, where under-age visitors go, and whether the gate is live."
+msgstr ""
+
+#: includes/admin.php:150
+msgid "Remember visitors for (days)"
+msgstr ""
+
+#: includes/admin.php:151 includes/admin.php:501
+msgid "Send under-age visitors to"
+msgstr ""
+
+#: includes/admin.php:152
+msgid "Skip the popup for logged-in users"
+msgstr ""
+
+#: includes/admin.php:153
+msgid "Let search engines crawl without the popup (SEO)"
+msgstr ""
+
+#: includes/admin.php:154
+msgid "Show the age gate to visitors now"
+msgstr ""
+
+#: includes/admin.php:155
+msgid "Go live as soon as you click Finish."
+msgstr ""
+
+#: includes/admin.php:156
+msgid "Keep test mode"
+msgstr ""
+
+#: includes/admin.php:157
+msgid "Only administrators see the gate until you turn test mode off."
+msgstr ""
+
+#: includes/admin.php:158
+msgid "You're all set!"
+msgstr ""
+
+#: includes/admin.php:159
+msgid "Clear your page cache (WP Rocket, LiteSpeed, Cloudflare…) so visitors get the new popup."
+msgstr ""
+
+#: includes/admin.php:160
+msgid "Fine-tune texts and colours in the other tabs at any time."
+msgstr ""
+
+#: includes/admin.php:161
+msgid "Preview on site ↗"
+msgstr ""
+
+#: includes/admin.php:162
+msgid "Read the docs ↗"
+msgstr ""
+
+#: includes/admin.php:163
+msgid "Skip setup"
+msgstr ""
+
+#: includes/admin.php:164
+msgid "Back"
+msgstr ""
+
+#: includes/admin.php:165
+msgid "Continue"
+msgstr ""
+
+#: includes/admin.php:166
+msgid "Finish & save"
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:168
+#, php-format
+msgid "I am %d or older"
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:170
+#, php-format
+msgid "I am under %d"
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:172
+#, php-format
+msgid "Your age gate is live. Visitors now have to confirm they are %d or older."
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:173
+msgid "Your settings are saved. Test mode is on, so only administrators see the gate for now."
+msgstr ""
+
+#: includes/admin.php:234
+msgid "Advanced Age Verification"
+msgstr ""
+
+#: includes/admin.php:235
+msgid "A fast, cache-friendly age gate for your site and WooCommerce store."
+msgstr ""
+
+#: includes/admin.php:244
+msgid "Docs"
+msgstr ""
+
+#: includes/admin.php:245
+msgid "Preview"
+msgstr ""
+
+#: includes/admin.php:255 includes/admin.php:680
+msgid "Real ID checks"
+msgstr ""
+
+#: includes/admin.php:255
+msgid "Stripe Identity, Veriff, AgeChecker.Net and ID upload"
+msgstr ""
+
+#: includes/admin.php:256
+msgid "Rules per country"
+msgstr ""
+
+#: includes/admin.php:256
+msgid "Different age or check per country, US state or the EU"
+msgstr ""
+
+#: includes/admin.php:257
+msgid "WooCommerce tools"
+msgstr ""
+
+#: includes/admin.php:257
+msgid "Product gating, date of birth at checkout, order hold"
+msgstr ""
+
+#: includes/admin.php:258
+msgid "Compliance reports"
+msgstr ""
+
+#: includes/admin.php:258
+msgid "Audit log, CSV and PDF reports, analytics"
+msgstr ""
+
+#: includes/admin.php:261
+msgid "Advanced Age Verification Pro"
+msgstr ""
+
+#: includes/admin.php:264
+msgid "Pro version"
+msgstr ""
+
+#: includes/admin.php:265
+msgid "Turn your age gate into full compliance"
+msgstr ""
+
+#: includes/admin.php:266
+msgid "Everything you set up here keeps working in Pro — install it and nothing has to be set up again."
+msgstr ""
+
+#: includes/admin.php:269
+msgid "Compare Free vs Pro"
+msgstr ""
+
+#: includes/admin.php:270 includes/admin.php:772
+msgid "Watch the 1-minute tour"
+msgstr ""
+
+#: includes/admin.php:278
+msgid "Collapse"
+msgstr ""
+
+#: includes/admin.php:281
+msgid "Pro:"
+msgstr ""
+
+#: includes/admin.php:281
+msgid "real ID checks, rules per country, WooCommerce tools and compliance reports."
+msgstr ""
+
+#: includes/admin.php:282
+msgid "Compare"
+msgstr ""
+
+#: includes/admin.php:282
+msgid "Show"
+msgstr ""
+
+#: includes/admin.php:315
+msgid "Review request"
+msgstr ""
+
+#: includes/admin.php:318
+msgid "Is the age gate working well for you?"
+msgstr ""
+
+#: includes/admin.php:319
+msgid "A short review on WordPress.org helps other store owners find the plugin and keeps it free. It takes less than a minute."
+msgstr ""
+
+#: includes/admin.php:322
+msgid "Leave a review"
+msgstr ""
+
+#: includes/admin.php:323
+msgid "Maybe later"
+msgstr ""
+
+#: includes/admin.php:324
+msgid "I already did"
+msgstr ""
+
+#: includes/admin.php:348 includes/admin.php:675
+msgid "Age verification"
+msgstr ""
+
+#: includes/admin.php:357
+msgid "Never show the age gate on this page"
+msgstr ""
+
+#: includes/admin.php:359
+msgid "Useful for your privacy policy, terms or contact page."
+msgstr ""
+
+#: includes/admin.php:360
+msgid "Hide this page’s content until the visitor has passed the check, or gate single products and categories:"
+msgstr ""
+
+#: includes/admin.php:360 includes/admin.php:784 includes/admin.php:796
+msgid "Pro"
+msgstr ""
+
+#: includes/admin.php:404
+msgid "General"
+msgstr ""
+
+#: includes/admin.php:404
+msgid "How visitors confirm their age, the minimum age and where under-age visitors go."
+msgstr ""
+
+#: includes/admin.php:405
+msgid "Popup Content"
+msgstr ""
+
+#: includes/admin.php:405
+msgid "Logo, title, button labels and the warning line visitors see."
+msgstr ""
+
+#: includes/admin.php:406
+msgid "Pick a colour style or set your own colours."
+msgstr ""
+
+#: includes/admin.php:407
+msgid "Behaviour"
+msgstr ""
+
+#: includes/admin.php:407
+msgid "How long visitors stay verified, who skips the gate, pages without the popup and test mode."
+msgstr ""
+
+#: includes/admin.php:420
+msgid "Settings sections"
+msgstr ""
+
+#: includes/admin.php:425
+msgid "Upgrade"
+msgstr ""
+
+#: includes/admin.php:428
+msgid "Need a hand?"
+msgstr ""
+
+#: includes/admin.php:429
+msgid "Step-by-step guides for every setting."
+msgstr ""
+
+#: includes/admin.php:430
+msgid "Read the docs"
+msgstr ""
+
+#: includes/admin.php:431
+msgid "Ask in the support forum"
+msgstr ""
+
+#: includes/admin.php:447
+msgid "Status"
+msgstr ""
+
+#: includes/admin.php:451
+msgid "Verified visitors"
+msgstr ""
+
+#: includes/admin.php:451
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/admin.php:455 includes/admin.php:957
+msgid "Turned away"
+msgstr ""
+
+#: includes/admin.php:455
+msgid "Under-age or chose to leave"
+msgstr ""
+
+#: includes/admin.php:463
+msgid "Full analytics in Pro"
+msgstr ""
+
+#: includes/admin.php:464
+msgid "Pass rate by country, device and page, plus PDF reports."
+msgstr ""
+
+#: includes/admin.php:464
+msgid "See Pro"
+msgstr ""
+
+#: includes/admin.php:471
+msgid "Verification"
+msgstr ""
+
+#: includes/admin.php:472
+msgid "Verification method"
+msgstr ""
+
+#: includes/admin.php:476
+msgid "Day / Month / Year picker. A stronger check for alcohol, vape & CBD stores."
+msgstr ""
+
+#: includes/admin.php:477
+msgid "Yes / No buttons with a date-of-birth option underneath."
+msgstr ""
+
+#: includes/admin.php:488
+msgid "ID document check"
+msgstr ""
+
+#: includes/admin.php:489
+msgid "Stripe Identity, Veriff, AgeChecker.Net or manual ID upload with a review queue."
+msgstr ""
+
+#: includes/admin.php:489
+msgid "Learn more"
+msgstr ""
+
+#: includes/admin.php:494
+msgid "Age & redirect"
+msgstr ""
+
+#: includes/admin.php:496
+msgid "Minimum age"
+msgstr ""
+
+#: includes/admin.php:498
+msgid "For example 18 or 21."
+msgstr ""
+
+#: includes/admin.php:503
+msgid "Another website (enter the address below)"
+msgstr ""
+
+#: includes/admin.php:508 includes/admin.php:632
+msgid "(no title)"
+msgstr ""
+
+#: includes/admin.php:511
+msgid "Redirect address"
+msgstr ""
+
+#: includes/admin.php:512
+msgid "Pick one of your pages (for example a friendly “Sorry, come back later” page) or enter any address. Used when a visitor is too young or clicks the exit button."
+msgstr ""
+
+#: includes/admin.php:513
+msgid "Create a “Sorry” page for me"
+msgstr ""
+
+#: includes/admin.php:513
+msgid "One click: a friendly page is published, kept free of the popup and selected here."
+msgstr ""
+
+#: includes/admin.php:520
+msgid "Running a WooCommerce store?"
+msgstr ""
+
+#: includes/admin.php:521
+msgid "Pro asks for the date of birth at checkout, gates only the products or categories that need it, lets visitors browse and verify when they add to cart, and holds suspicious orders for review."
+msgstr ""
+
+#: includes/admin.php:523
+msgid "See WooCommerce tools"
+msgstr ""
+
+#: includes/admin.php:527 includes/admin.php:528
+msgid "Live preview"
+msgstr ""
+
+#: includes/admin.php:528
+msgid "Desktop"
+msgstr ""
+
+#: includes/admin.php:528
+msgid "Mobile"
+msgstr ""
+
+#: includes/admin.php:533
+msgid "Updates as you type"
+msgstr ""
+
+#: includes/admin.php:533
+msgid "Open on your site"
+msgstr ""
+
+#: includes/admin.php:543
+msgid "Logo"
+msgstr ""
+
+#: includes/admin.php:547
+msgid "Choose image"
+msgstr ""
+
+#: includes/admin.php:548
+msgid "Remove"
+msgstr ""
+
+#: includes/admin.php:557
+msgid "Warning line"
+msgstr ""
+
+#: includes/admin.php:570
+msgid "Multilingual site? With WPML or Polylang these texts appear in String Translation automatically."
+msgstr ""
+
+#: includes/admin.php:578
+msgid "Colour style"
+msgstr ""
+
+#: includes/admin.php:582
+msgid "Your colours"
+msgstr ""
+
+#: includes/admin.php:586
+msgid "Popup background"
+msgstr ""
+
+#: includes/admin.php:587
+msgid "Buttons & accent"
+msgstr ""
+
+#: includes/admin.php:588
+msgid "Main text"
+msgstr ""
+
+#: includes/admin.php:589
+msgid "Muted text"
+msgstr ""
+
+#: includes/admin.php:600
+msgid "Want a premium look?"
+msgstr ""
+
+#: includes/admin.php:601
+msgid "Pro adds designer templates for wine, vape and CBD stores, split-screen and bottom-bar layouts, Google Fonts, background images or video and entrance animations."
+msgstr ""
+
+#: includes/admin.php:603
+msgid "See Pro designs"
+msgstr ""
+
+#: includes/admin.php:612
+msgid "Remember verified visitors for (days)"
+msgstr ""
+
+#: includes/admin.php:616
+msgid "Only administrators see the age gate while you set it up. Turn off to go live (and clear your page cache)."
+msgstr ""
+
+#: includes/admin.php:617
+msgid "Show “Remember me”"
+msgstr ""
+
+#: includes/admin.php:617
+msgid "Visitors choose between the full duration above or this browser session only."
+msgstr ""
+
+#: includes/admin.php:618
+msgid "Skip the gate for logged-in users"
+msgstr ""
+
+#: includes/admin.php:618
+msgid "Members and customers who are logged in never see the popup."
+msgstr ""
+
+#: includes/admin.php:619
+msgid "Let search engines crawl without the popup"
+msgstr ""
+
+#: includes/admin.php:619
+msgid "Keeps your pages indexable for Google and Bing."
+msgstr ""
+
+#: includes/admin.php:620
+msgid "Count verifications"
+msgstr ""
+
+#: includes/admin.php:620
+msgid "Shows how many visitors passed or were turned away on the General tab. Only daily totals are stored in your own database — no personal data and nothing is sent anywhere."
+msgstr ""
+
+#: includes/admin.php:625 includes/admin.php:690 includes/admin.php:755
+msgid "Pages without the popup"
+msgstr ""
+
+#: includes/admin.php:626
+msgid "Tick the pages where the age gate should never appear — for example your privacy policy, terms, contact or “Sorry” page. You can also set this for any post or product in its editor (“Age verification” box)."
+msgstr ""
+
+#: includes/admin.php:629
+msgid "Search pages…"
+msgstr ""
+
+#: includes/admin.php:629
+msgid "Search pages"
+msgstr ""
+
+#: includes/admin.php:635
+msgid "No pages match your search."
+msgstr ""
+
+#: includes/admin.php:637
+msgid "You have no published pages yet."
+msgstr ""
+
+#: includes/admin.php:644
+msgid "Only show the gate where it is needed"
+msgstr ""
+
+#: includes/admin.php:645
+msgid "Pro shows the gate only in the countries that require it, hides parts of a page with a block, Elementor widget or shortcode, gates single products, schedules the gate and locks out repeat attempts."
+msgstr ""
+
+#: includes/admin.php:647
+msgid "Compare plans"
+msgstr ""
+
+#: includes/admin.php:658
+msgid "Save Changes"
+msgstr ""
+
+#: includes/admin.php:677
+msgid "One click to confirm the visitor is old enough."
+msgstr ""
+
+#: includes/admin.php:678
+msgid "Date of birth check"
+msgstr ""
+
+#: includes/admin.php:678
+msgid "Day / Month / Year fields in the visitor’s own language and order."
+msgstr ""
+
+#: includes/admin.php:679
+msgid "Any minimum age"
+msgstr ""
+
+#: includes/admin.php:679
+msgid "18, 21 or any age your products need."
+msgstr ""
+
+#: includes/admin.php:680
+msgid "Stripe Identity, Veriff or AgeChecker.Net confirm the visitor’s ID and selfie."
+msgstr ""
+
+#: includes/admin.php:681
+msgid "ID document upload"
+msgstr ""
+
+#: includes/admin.php:681
+msgid "Visitors upload an ID; you approve or reject it in a review queue."
+msgstr ""
+
+#: includes/admin.php:682
+msgid "Lockout after a failed check"
+msgstr ""
+
+#: includes/admin.php:682
+msgid "Stops under-age visitors from simply trying another birthday."
+msgstr ""
+
+#: includes/admin.php:687
+msgid "Where the gate shows"
+msgstr ""
+
+#: includes/admin.php:689
+msgid "Whole site"
+msgstr ""
+
+#: includes/admin.php:689
+msgid "One gate for every page of your site."
+msgstr ""
+
+#: includes/admin.php:690
+msgid "Keep pages such as your privacy policy or contact page open."
+msgstr ""
+
+#: includes/admin.php:691
+msgid "Skip for logged-in users and search engines"
+msgstr ""
+
+#: includes/admin.php:691
+msgid "Customers aren’t asked twice and your pages stay indexed."
+msgstr ""
+
+#: includes/admin.php:692
+msgid "Rules per country, US state or the EU"
+msgstr ""
+
+#: includes/admin.php:692
+msgid "A different minimum age or check for each region."
+msgstr ""
+
+#: includes/admin.php:693
+msgid "Show only in some countries, block regions and VPNs"
+msgstr ""
+
+#: includes/admin.php:693
+msgid "Only ask visitors from places that require it."
+msgstr ""
+
+#: includes/admin.php:694
+msgid "Hide parts of a page"
+msgstr ""
+
+#: includes/admin.php:694
+msgid "Gutenberg block, Elementor widget and shortcode for age-restricted content."
+msgstr ""
+
+#: includes/admin.php:695
+msgid "Strict gate per page and scheduling"
+msgstr ""
+
+#: includes/admin.php:695
+msgid "Hide a page’s content until verified, or run the gate only at certain times."
+msgstr ""
+
+#: includes/admin.php:700
+msgid "WooCommerce"
+msgstr ""
+
+#: includes/admin.php:702
+msgid "Works on shop, cart and checkout"
+msgstr ""
+
+#: includes/admin.php:702
+msgid "The site-wide gate covers your whole store."
+msgstr ""
+
+#: includes/admin.php:703
+msgid "Gate single products or categories"
+msgstr ""
+
+#: includes/admin.php:703
+msgid "Only age-restricted products ask for verification."
+msgstr ""
+
+#: includes/admin.php:704
+msgid "Verify when adding to cart"
+msgstr ""
+
+#: includes/admin.php:704
+msgid "Visitors browse freely and verify only when they buy."
+msgstr ""
+
+#: includes/admin.php:705
+msgid "Date of birth at checkout"
+msgstr ""
+
+#: includes/admin.php:705
+msgid "Saved on the order for your records."
+msgstr ""
+
+#: includes/admin.php:706
+msgid "Order hold and adult-signature notice"
+msgstr ""
+
+#: includes/admin.php:706
+msgid "Hold unverified orders and remind couriers to check ID."
+msgstr ""
+
+#: includes/admin.php:713
+msgid "Colour styles, logo and your own texts"
+msgstr ""
+
+#: includes/admin.php:713
+msgid "Five ready-made styles or your own colours."
+msgstr ""
+
+#: includes/admin.php:714
+msgid "Live preview and setup wizard"
+msgstr ""
+
+#: includes/admin.php:714
+msgid "See every change before you save."
+msgstr ""
+
+#: includes/admin.php:715
+msgid "Multilingual (WPML and Polylang)"
+msgstr ""
+
+#: includes/admin.php:715
+msgid "Translate every popup text."
+msgstr ""
+
+#: includes/admin.php:716
+msgid "Designer templates and layouts"
+msgstr ""
+
+#: includes/admin.php:716
+msgid "Templates for wine, vape and CBD stores; split-screen and bottom-bar layouts."
+msgstr ""
+
+#: includes/admin.php:717
+msgid "Fonts, background image or video, animations"
+msgstr ""
+
+#: includes/admin.php:717
+msgid "Match the gate to your brand."
+msgstr ""
+
+#: includes/admin.php:722
+msgid "Compliance & insights"
+msgstr ""
+
+#: includes/admin.php:724
+msgid "Verification counter"
+msgstr ""
+
+#: includes/admin.php:724
+msgid "Passed and turned-away totals for the last 30 days."
+msgstr ""
+
+#: includes/admin.php:725
+msgid "Full analytics"
+msgstr ""
+
+#: includes/admin.php:725
+msgid "Pass rate by country, device and page; A/B testing."
+msgstr ""
+
+#: includes/admin.php:726
+msgid "Audit log, CSV and PDF reports"
+msgstr ""
+
+#: includes/admin.php:726
+msgid "Proof of every check for inspections and payment providers."
+msgstr ""
+
+#: includes/admin.php:727
+msgid "Bot protection and signed verification"
+msgstr ""
+
+#: includes/admin.php:727
+msgid "A cookie that can’t be faked."
+msgstr ""
+
+#: includes/admin.php:728
+msgid "GA4 and Meta pixel events"
+msgstr ""
+
+#: includes/admin.php:728
+msgid "Track verifications in your marketing tools."
+msgstr ""
+
+#: includes/admin.php:733
+msgid "Integrations & support"
+msgstr ""
+
+#: includes/admin.php:735
+msgid "Cache friendly"
+msgstr ""
+
+#: includes/admin.php:735
+msgid "Works with WP Rocket, LiteSpeed Cache, Cloudflare and server caching."
+msgstr ""
+
+#: includes/admin.php:736
+msgid "Webhooks and REST API"
+msgstr ""
+
+#: includes/admin.php:736
+msgid "Send verification events to your own systems."
+msgstr ""
+
+#: includes/admin.php:737
+msgid "Team access and multisite network settings"
+msgstr ""
+
+#: includes/admin.php:737
+msgid "Let staff manage the gate without full admin rights."
+msgstr ""
+
+#: includes/admin.php:738
+msgid "How you get help."
+msgstr ""
+
+#: includes/admin.php:738
+msgid "Community forum"
+msgstr ""
+
+#: includes/admin.php:738
+msgid "Priority email"
+msgstr ""
+
+#: includes/admin.php:744
+msgid "Included"
+msgstr ""
+
+#: includes/admin.php:747
+msgid "Not included"
+msgstr ""
+
+#: includes/admin.php:752
+msgid "Yes / No and date-of-birth popup"
+msgstr ""
+
+#: includes/admin.php:753
+msgid "Any minimum age, under-age redirect"
+msgstr ""
+
+#: includes/admin.php:754
+msgid "Colour styles, logo, live preview"
+msgstr ""
+
+#: includes/admin.php:756
+msgid "Cache and SEO friendly"
+msgstr ""
+
+#: includes/admin.php:759
+msgid "Everything in Free"
+msgstr ""
+
+#: includes/admin.php:760
+msgid "Real ID checks and ID upload"
+msgstr ""
+
+#: includes/admin.php:761
+msgid "Rules per country, state and the EU"
+msgstr ""
+
+#: includes/admin.php:762
+msgid "WooCommerce product and checkout tools"
+msgstr ""
+
+#: includes/admin.php:763
+msgid "Audit log, reports and analytics"
+msgstr ""
+
+#: includes/admin.php:764
+msgid "Designer templates and priority support"
+msgstr ""
+
+#: includes/admin.php:770
+msgid "Choose the age gate your business needs"
+msgstr ""
+
+#: includes/admin.php:771
+msgid "Free covers a simple site-wide age gate. Pro adds real ID checks, rules per region, WooCommerce tools and the records regulators and payment providers ask for."
+msgstr ""
+
+#: includes/admin.php:777 includes/admin.php:795
+msgid "Free"
+msgstr ""
+
+#: includes/admin.php:778
+msgid "A clean age gate for any site."
+msgstr ""
+
+#: includes/admin.php:780
+msgid "Your current plan"
+msgstr ""
+
+#: includes/admin.php:783
+msgid "Recommended for shops"
+msgstr ""
+
+#: includes/admin.php:785
+msgid "Full compliance for age-restricted stores."
+msgstr ""
+
+#: includes/admin.php:788
+msgid "Your current settings carry over automatically."
+msgstr ""
+
+#: includes/admin.php:788
+msgid "How to upgrade"
+msgstr ""
+
+#: includes/admin.php:792
+msgid "Feature comparison"
+msgstr ""
+
+#: includes/admin.php:794
+msgid "Feature"
+msgstr ""
+
+#: includes/admin.php:811
+msgid "Questions about upgrading"
+msgstr ""
+
+#: includes/admin.php:812
+msgid "Will I lose my settings when I upgrade?"
+msgstr ""
+
+#: includes/admin.php:812
+msgid "No. Pro uses the same settings, so your popup, texts, colours and pages without the popup keep working the moment Pro is activated."
+msgstr ""
+
+#: includes/admin.php:812
+msgid "See the step-by-step upgrade guide and video"
+msgstr ""
+
+#: includes/admin.php:813
+msgid "Do I keep the free plugin installed?"
+msgstr ""
+
+#: includes/admin.php:813
+msgid "Pro is a separate, complete plugin. It turns the free plugin off when you activate it; you can then delete the free plugin — your settings stay."
+msgstr ""
+
+#: includes/admin.php:814
+msgid "Is my site compliant with the free version?"
+msgstr ""
+
+#: includes/admin.php:814
+msgid "A self-declared age gate is enough for many sites. Some countries, US states and payment providers require real ID checks, records of each check or a date of birth at checkout — that is what Pro is for. Check the rules that apply to your business."
+msgstr ""
+
+#: includes/admin.php:815
+msgid "Where do I get help?"
+msgstr ""
+
+#: includes/admin.php:815
+msgid "Free users get help in the WordPress.org support forum. Pro customers get priority email support."
+msgstr ""
+
+#: includes/admin.php:820
+msgid "Ready for real age compliance?"
+msgstr ""
+
+#: includes/admin.php:821
+msgid "Install Pro in minutes — everything you set up here comes with you."
+msgstr ""
+
+#: includes/admin.php:845
+msgid "Permission denied."
+msgstr ""
+
+#: includes/admin.php:849
+msgid "Invalid data."
+msgstr ""
+
+#: includes/admin.php:895
+msgid "Sorry, you can’t visit this site yet"
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:897
+#, php-format
+msgid "This website offers age-restricted products. Please come back when you are %d or older."
+msgstr ""
+
+#. translators: %d: minimum age
+#: includes/admin.php:898
+msgid "Thank you for understanding."
+msgstr ""
+
+#: includes/admin.php:903
+msgid "Sorry, come back later"
+msgstr ""
+
+#: includes/admin.php:928
+msgid "Age verification this week"
+msgstr ""
+
+#: includes/admin.php:943
+msgid "Test mode — only administrators see the gate"
+msgstr ""
+
+#: includes/admin.php:943
+msgid "Live — visitors see the age gate"
+msgstr ""
+
+#: includes/admin.php:945
+msgid "Counting verifications is turned off."
+msgstr ""
+
+#: includes/admin.php:945
+msgid "Turn it on"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Verified"
+msgstr ""
+
+#: includes/admin.php:958
+msgid "Pass rate"
+msgstr ""
+
+#: includes/admin.php:959
+msgid "Verifications per day, last 7 days"
+msgstr ""
+
+#: includes/admin.php:966
+msgid "Age verification settings"
+msgstr ""
