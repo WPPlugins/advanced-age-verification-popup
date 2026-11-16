@@ -27,7 +27,7 @@ function avp_free_should_show() {
 	if ( avp_free_is_preview() ) {
 		return true;
 	}
-	if ( is_singular() && avp_free_is_exempt( get_queried_object_id() ) ) {
+	if ( is_singular() && ( avp_free_is_exempt( get_queried_object_id() ) || avp_free_is_linked_page( get_queried_object_id() ) ) ) {
 		return false;
 	}
 	// Never on the under-age page itself, or visitors sent there would be asked again.
@@ -116,7 +116,7 @@ function avp_free_render_popup() {
 				<?php endif; ?>
 
 				<?php if ( $title ) : ?><h2 class="avp-title" id="avp-popup-title"><?php echo esc_html( $title ); ?></h2><?php endif; ?>
-				<?php if ( $subtitle ) : ?><p class="avp-subtitle" id="avp-popup-desc"><?php echo esc_html( $subtitle ); ?></p><?php endif; ?>
+				<?php if ( $subtitle ) : ?><p class="avp-subtitle" id="avp-popup-desc"><?php echo wp_kses( avp_free_format_text( $subtitle ), avp_free_allowed_html() ); ?></p><?php endif; ?>
 
 				<?php if ( 'yesno' === $method || 'both' === $method ) : ?>
 					<div class="avp-btn-group">
@@ -152,7 +152,7 @@ function avp_free_render_popup() {
 				<?php if ( $warning ) : ?>
 					<p class="avp-warning">
 						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-						<?php echo esc_html( $warning ); ?>
+						<?php echo wp_kses( avp_free_format_text( $warning ), avp_free_allowed_html() ); ?>
 					</p>
 				<?php endif; ?>
 			</div>

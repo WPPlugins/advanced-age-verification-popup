@@ -155,7 +155,55 @@ jQuery(function ($) {
         $(this).prop('hidden', true);
     });
 
-    /* ---------- Live preview ---------- */
+    /* ---------- Links in the subtitle / warning line ---------- */
+var LINK_OK = { A: 1, STRONG: 1, B: 1, EM: 1, I: 1, U: 1, BR: 1, SPAN: 1 };
+/* Same rules as the site: {terms} / {privacy} smart links, line breaks and a few safe tags. */
+function rich(s) {
+var TK = A.tokens || {};
+s = String(s == null ? '' : s).replace(/\{([a-z_]+)(?:\|([^{}]*))?\}/gi, function (m, k, label) {
+var t = TK[String(k).toLowerCase()];
+if (!t) { return m; }
+label = $.trim(label || '') || t.label;
+return t.url ? '<a href="' + esc(t.url) + '">' + esc(label) + '</a>' : esc(label);
+});
+var doc = new DOMParser().parseFromString('<body>' + s.replace(/\r?\n/g, '<br>') + '</body>', 'text/html');
+var box = document.createElement('div');
+(function copy(from, to) {
+$.each(from.childNodes, function (i, n) {
+if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.nodeValue)); return; }
+if (n.nodeType !== 1) { return; }
+if (!LINK_OK[n.tagName]) { copy(n, to); return; }
+var el = document.createElement(n.tagName);
+if (n.tagName === 'A') {
+var h = $.trim(n.getAttribute('href') || '');
+if (h && !/^(javascript|data|vbscript):/i.test(h)) { el.setAttribute('href', h); }
+el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener');
+}
+copy(n, el); to.appendChild(el);
+});
+})(doc.body, box);
+return box.innerHTML;
+}
+$form.on('click', '[data-insert], [data-insert-link]', function () {
+var el = field($(this).closest('.avpf-insert').data('for'))[0];
+if (!el) { return; }
+var v = el.value, a = el.selectionStart || 0, b = el.selectionEnd || 0, sel = v.slice(a, b), ins, from, to;
+if (document.activeElement !== el && a === 0 && b === 0) { a = b = v.length; sel = ''; }
+var pre = a > 0 && !/\s$/.test(v.slice(0, a)) ? ' ' : '';
+if ($(this).is('[data-insert-link]')) {
+ins = '<a href="https://">' + (sel || (A.linkText || 'link text')) + '</a>';
+from = a + pre.length + 9; to = from + 8;
+} else {
+var tok = String($(this).data('insert'));
+ins = sel ? tok.replace('}', '|' + sel + '}') : tok;
+from = to = a + pre.length + ins.length;
+}
+el.value = v.slice(0, a) + pre + ins + v.slice(b);
+el.focus();
+try { el.setSelectionRange(from, to); } catch (e) {}
+$(el).trigger('input');
+});
+/* ---------- Live preview ---------- */
     var $pv = $('.avpf-pv');
     function render() {
         if (!$pv.length) { return; }
@@ -164,12 +212,12 @@ jQuery(function ($) {
         var html = '<div class="avpf-pv-popup" style="--pb:' + esc(c.bg) + ';--pp:' + esc(c.pri) + ';--pt:' + esc(c.txt) + ';--pm:' + esc(c.mut) + '">';
         if (val('avp_logo')) { html += '<img class="avpf-pv-logo" src="' + esc(val('avp_logo')) + '" alt="">'; }
         if (val('avp_title')) { html += '<p class="avpf-pv-title">' + esc(val('avp_title')) + '</p>'; }
-        if (val('avp_subtitle')) { html += '<p class="avpf-pv-sub">' + esc(val('avp_subtitle')) + '</p>'; }
+        if (val('avp_subtitle')) { html += '<p class="avpf-pv-sub">' + rich(val('avp_subtitle')) + '</p>'; }
         if (m === 'yesno' || m === 'both') { html += '<span class="avpf-pv-btn">' + esc(val('avp_enter_text')) + '</span><span class="avpf-pv-btn is-ghost">' + esc(val('avp_exit_text')) + '</span>'; }
         if (m === 'both') { html += '<p class="avpf-pv-or">' + esc(T.or || 'OR') + '</p>'; }
         if (m === 'dob' || m === 'both') { html += '<div class="avpf-pv-dob"><span>' + esc(T.month || 'Month') + '</span><span>DD</span><span>YYYY</span></div><span class="avpf-pv-btn">' + esc(T.verifyAge || 'Verify Age') + '</span>'; }
         if (val('avp_show_remember_me') === '1') { html += '<p class="avpf-pv-rem">☑ ' + esc(T.remember || 'Remember me') + '</p>'; }
-        if (val('avp_warning_text')) { html += '<p class="avpf-pv-warn">⚠ ' + esc(val('avp_warning_text')) + '</p>'; }
+        if (val('avp_warning_text')) { html += '<p class="avpf-pv-warn">⚠ ' + rich(val('avp_warning_text')) + '</p>'; }
         $pv.html(html + '</div>');
     }
     $('.avpf-devices').on('click', 'button', function () {

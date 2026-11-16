@@ -3,7 +3,7 @@ Contributors: yeasin1
 Tags: age verification, age gate, woocommerce, adult content, popup
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -29,6 +29,7 @@ https://youtu.be/fw-uk0RWs8A
 * **Colour styles** — five ready-made styles or your own colours, plus your logo and texts.
 * **“Remember me”** — visitors choose between the full cookie duration or a single browser session.
 * **Skip for logged-in users** — members and customers who are logged in are not asked again.
+* **Links in the popup** — link to your terms or privacy policy from the subtitle or warning line with one click, so visitors can read what they agree to. Linked pages open in a new tab and never show the popup.
 * **Under-age page** — send visitors who are too young to one of your own pages or any address.
 * **Pages without the popup** — keep your privacy policy, terms or contact page open (from the settings screen or the editor of any post, page or product).
 * **Verification counter** — see how many visitors passed or were turned away in the last 30 days, plus a small “this week” widget on your WordPress dashboard.
@@ -78,6 +79,9 @@ No. The plugin stores a small cookie (`age_verified`) in the visitor's browser t
 = Can I keep some pages free of the popup? =
 Yes. Tick them under Behaviour → Pages without the popup, or use the “Age verification” box in the editor of any post, page or product. These pages stay open after an upgrade to Pro too.
 
+= Can I link to my terms or privacy policy in the popup? =
+Yes. On the Popup content tab, use the "+ Terms link", "+ Privacy link" or "+ Custom link" buttons under the subtitle or warning line, or type `{terms}` or `{privacy}` in the text. `{terms}` links to your WooCommerce terms page or a page with a slug such as "terms-and-conditions"; `{privacy}` links to the privacy policy page set in Settings → Privacy. To change the link text, write `{terms|Read our terms}`. Simple HTML links such as `<a href="https://example.com/terms/">our terms</a>` work too. Linked pages open in a new tab and never show the popup.
+
 = Will my settings be kept if I upgrade to Pro? =
 Yes. Pro uses the same settings, so your popup keeps working without any setup. If you later delete the free plugin while Pro is installed, your settings are kept.
 
@@ -96,6 +100,16 @@ Yes. The plugin uses the text domain `advanced-age-verification-popup`, and the 
 8. Free vs Pro comparison.
 
 == Changelog ==
+
+= 1.3.1 =
+* New: Links in the popup subtitle and warning line, for example to your terms and conditions or privacy policy.
+* New: "+ Terms link", "+ Privacy link" and "+ Custom link" buttons under the popup texts.
+* New: Smart links `{terms}` and `{privacy}` find your terms and privacy pages automatically; `{terms|Your text}` sets the link text.
+* New: Pages linked from the popup never show the popup, so visitors can read them before they agree.
+* Tweak: Links in the popup open in a new tab, so the popup is still there when visitors come back.
+* Tweak: The live preview shows links as you type.
+* Tweak: When the popup opens, keyboard focus goes to the first button instead of a link.
+* Security: Popup texts allow only links and simple formatting (bold, italic, line breaks); everything else is removed on save and on display.
 
 = 1.3.0 =
 * New: Redesigned settings screen with sidebar navigation, live desktop / mobile preview and a sticky save bar.
@@ -165,6 +179,9 @@ Yes. The plugin uses the text domain `advanced-age-verification-popup`, and the 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Add links to your terms and privacy policy in the popup. Linked pages stay open for visitors.
 
 = 1.3.0 =
 New settings design with setup wizard and live preview, a lighter Day / Month / Year date-of-birth check, test mode, and security and bug fixes. Recommended for everyone.

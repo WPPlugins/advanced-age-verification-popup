@@ -240,3 +240,23 @@ html.avp-locked, html.avp-locked body { overflow: hidden !important; }
 #avp-popup::-webkit-scrollbar-thumb { background: var(--avp-primary); border-radius: 10px; }
 .avp-popup-inner { box-sizing: border-box !important; max-width: 100% !important; width: 100% !important; padding-bottom: 15px !important; }
 .avp-dob-wrapper, .avp-btn-block { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+
+/* Links in the subtitle / warning line (terms, privacy…). */
+#avp-popup .avp-subtitle a,
+#avp-popup .avp-warning a {
+	color: var(--avp-primary);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	font-weight: 600;
+	box-shadow: none;
+}
+#avp-popup .avp-subtitle a:hover,
+#avp-popup .avp-warning a:hover {
+	text-decoration-thickness: 2px;
+}
+#avp-popup .avp-subtitle a:focus-visible,
+#avp-popup .avp-warning a:focus-visible {
+	outline: 2px solid var(--avp-primary);
+	outline-offset: 2px;
+	border-radius: 2px;
+}

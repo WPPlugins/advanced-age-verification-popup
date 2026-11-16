@@ -335,3 +335,8 @@ textarea.avpf-input { min-height: 72px; }
 .avpf-play { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #10b981; color: #fff; font-size: 10px; padding-left: 2px; box-sizing: border-box; }
 .avpf-tour-btn { margin-top: 18px; min-height: 46px; }
 .avpf-tour-btn .avpf-play { margin-right: 2px; }
+
+/* Links in the popup texts */
+.avpf-insert { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.avpf-links-help code { font-size: 12px; }
+.avpf-pv-sub a, .avpf-pv-warn a { color: var(--pp); text-decoration: underline; font-weight: 600; }

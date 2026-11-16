@@ -99,6 +99,8 @@ function avp_free_admin_assets() {
 				'docsUrl'    => AVP_FREE_DOCS_URL,
 				'showWizard' => $fresh || isset( $_GET['avp_wizard'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				'styles'     => avp_free_color_styles(),
+				'tokens' => avp_free_link_tokens(),
+				'linkText' => __( 'link text', 'advanced-age-verification-popup' ),
 				'i18n'       => array(
 					'saved'       => __( 'All changes saved', 'advanced-age-verification-popup' ),
 					'unsaved'     => __( 'Unsaved changes', 'advanced-age-verification-popup' ),
@@ -562,11 +564,36 @@ function avp_free_settings_page() {
 									<label for="<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $f[0] ); ?></label>
 									<?php if ( 'textarea' === $f[1] ) : ?>
 										<textarea id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>" rows="2" class="avpf-input"><?php echo esc_textarea( avp_free_get( $key ) ); ?></textarea>
+<?php if ( in_array( $key, array( 'avp_subtitle', 'avp_warning_text' ), true ) ) : ?>
+<div class="avpf-insert" data-for="<?php echo esc_attr( $key ); ?>">
+<button type="button" class="button button-small" data-insert="{terms}">+ <?php esc_html_e( 'Terms link', 'advanced-age-verification-popup' ); ?></button>
+<button type="button" class="button button-small" data-insert="{privacy}">+ <?php esc_html_e( 'Privacy link', 'advanced-age-verification-popup' ); ?></button>
+<button type="button" class="button button-small" data-insert-link="1">+ <?php esc_html_e( 'Custom link', 'advanced-age-verification-popup' ); ?></button>
+</div>
+<?php endif; ?>
 									<?php else : ?>
 										<input type="text" id="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( avp_free_get( $key ) ); ?>" class="avpf-input" />
 									<?php endif; ?>
 								</div>
 							<?php endforeach; ?>
+<?php
+$avp_tokens = avp_free_link_tokens();
+$avp_found  = array();
+foreach ( array( 'terms', 'privacy' ) as $avp_k ) {
+	if ( ! empty( $avp_tokens[ $avp_k ]['url'] ) ) {
+		$avp_found[] = '<code>{' . esc_html( $avp_k ) . '}</code> → <a href="' . esc_url( $avp_tokens[ $avp_k ]['url'] ) . '" target="_blank" rel="noopener">' . esc_html( $avp_tokens[ $avp_k ]['label'] ) . '</a>';
+	} elseif ( 'terms' === $avp_k ) {
+		$avp_found[] = '<code>{terms}</code> → ' . esc_html__( 'no terms page found yet (WooCommerce terms page, or a page with the slug “terms-and-conditions”)', 'advanced-age-verification-popup' );
+	} else {
+		$avp_found[] = '<code>{privacy}</code> → ' . esc_html__( 'no privacy page set yet (Settings → Privacy)', 'advanced-age-verification-popup' );
+	}
+}
+?>
+<p class="avpf-desc avpf-links-help">
+<?php esc_html_e( 'Subtitle and warning line can contain links, so visitors can read your terms before they agree. Use the buttons, or write HTML such as <a href="https://…">our terms</a>. Linked pages of your site open in a new tab and never show the popup.', 'advanced-age-verification-popup' ); ?><br />
+<?php echo wp_kses_post( implode( ' · ', $avp_found ) ); ?><br />
+<?php esc_html_e( 'Own link text: {terms|Read our terms}', 'advanced-age-verification-popup' ); ?>
+</p>
 							<p class="avpf-desc"><?php esc_html_e( 'Multilingual site? With WPML or Polylang these texts appear in String Translation automatically.', 'advanced-age-verification-popup' ); ?></p>
 						</div>
 					</section>

@@ -21,7 +21,8 @@ jQuery(function ($) {
     var $popup = $('#avp-popup');
     var focusable = 'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])';
     setTimeout(function () {
-        var $first = $popup.find(focusable).filter(':visible').first();
+        var $first = $popup.find('.avp-btn, input, select').filter(':visible').first(); // Buttons first: a link in the subtitle should not grab the focus.
+if (!$first.length) { $first = $popup.find(focusable).filter(':visible').first(); }
         try { ($first.length ? $first[0] : $popup[0]).focus({ preventScroll: true }); } catch (e) {}
     }, 400);
     $(document).on('keydown.avp', function (e) {
