@@ -3,7 +3,7 @@ Contributors: yeasin1
 Tags: age verification, age gate, woocommerce, adult content, popup
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -15,8 +15,6 @@ A fast, cache-friendly age verification popup for WordPress and WooCommerce with
 **Advanced Age Verification Popup** adds a clean, modern age gate to your website in minutes. It is built for shops and sites that sell or show age-restricted content — vape and e-cigarette shops, wine and spirits stores, CBD shops and adult content sites.
 
 A setup wizard walks you through the essentials, a live preview shows every change before you save, and the popup works with every page cache out of the box.
-
-https://youtu.be/fw-uk0RWs8A
 
 = Free features =
 
@@ -40,14 +38,65 @@ https://youtu.be/fw-uk0RWs8A
 
 = Pro version =
 
-[Advanced Age Verification Pro](https://yeasinwp.com/plugin/advanced-age-verification-pro) is a separate plugin for stores that need stronger compliance tools. Your free settings carry over automatically. It adds:
+[Advanced Age Verification Pro](https://yeasinwp.com/plugin/advanced-age-verification-pro) is a separate plugin for stores that need stronger compliance tools. Your free settings carry over automatically.
 
-* Real ID checks with Stripe Identity, Veriff or AgeChecker.Net, and ID document upload with a review queue.
-* A different check or minimum age per country, US state or the EU; show the gate only in some countries; block regions and VPNs.
-* WooCommerce tools: product and category gating, “verify to add to cart”, date of birth at checkout, order hold and adult-signature notices.
-* Gutenberg block, Elementor widget, shortcode and per-page control.
-* Designer templates, layouts, fonts, backgrounds and animations.
-* Lockouts, bot protection, audit logs, CSV and PDF compliance reports, analytics, A/B testing, webhooks and a REST API.
+You can look through every Pro screen from the free plugin: the **Pro features** and **Pro reports** sections of the settings sidebar show read-only previews. They are only previews — the free plugin contains no Pro code and nothing in them is saved or run.
+
+**Verification methods**
+
+* ID check with Stripe Identity, Veriff or AgeChecker.Net, with an optional matching selfie.
+* EU Digital Identity Wallet and any OpenID Connect provider.
+* AI face age estimation on the visitor's device, with a QR code hand-off to the phone and a stronger check (step-up) when the estimate is too close.
+* Manual ID document upload with a review queue, plus an optional ID document with the date-of-birth check.
+* AI ID pre-check: photo quality and an optional AI reading of the document with your own API key.
+
+**Rules and geo-location**
+
+* A different minimum age and check per country, US state or the whole EU.
+* Show the gate only in the countries you choose, and set the age per country.
+* Block countries, US states or provinces, VPNs, proxies and Tor.
+* Show the popup only on some paths (for example /shop/*), or everywhere except them.
+* Strict content gating: page content is only sent after the visitor has passed.
+* Hide parts of a page with a Gutenberg block, an Elementor widget or the `[age_restricted]` shortcode.
+* Schedule the gate by dates, days and hours, and ask returning visitors again after 1 to 24 months.
+
+**WooCommerce**
+
+* Show the check on the whole site, only on restricted products, only at cart / checkout, or inside the checkout form.
+* Restrict products, categories, tags or shipping classes; bulk changes with the WooCommerce CSV import.
+* Date of birth at checkout (classic checkout and Checkout block), checked on the server and saved on the order.
+* Minimum age per product or category.
+* Block or hold orders from buyers who are too young, require an account for restricted products and let some user roles skip the gate.
+* Adult-signature notice in order emails, the thank-you page and PDF packing slips.
+
+**Design**
+
+* Quick start looks for wine, spirits, vape, CBD, gaming and cigar shops, and designer templates.
+* Centered, split-screen and bottom-bar layouts, entrance animations and self-hosted fonts.
+* Background image or video, corner radius, glass effect, close button / soft exit, custom CSS and JavaScript.
+* A/B test two versions of the popup.
+
+**Security and privacy**
+
+* Lockout after a failed check, so visitors can't simply try another birthday.
+* Signed, server-side verification that can't be faked with a cookie.
+* Bot protection with Cloudflare Turnstile or Google reCAPTCHA v3, developer-console blocker and a maximum-age limit.
+* Encrypted ID vault with watermarks and automatic deletion of documents and log entries.
+
+**Compliance and reports**
+
+* Audit log of every check, CSV export and a PDF compliance report.
+* Compliance assistant that suggests the age and check for your products and country.
+* Mandatory terms agreement with a record of each agreement.
+* Analytics: pass rate, drop-offs, devices, methods and countries, plus GA4 and Meta pixel events.
+
+**Integrations and tools**
+
+* Email and Slack alerts and a weekly email report.
+* Signed webhooks (Zapier, Make, n8n) and a REST API.
+* Team access for staff, multisite network settings and the popup translated into 20+ languages.
+* Smart asset loading, cookie settings, page-cache clearing, cookie-banner order, import / export and a site health check.
+* Priority email support.
 
 == Installation ==
 
@@ -74,7 +123,7 @@ Yes. Set any minimum age on the General tab or in the setup wizard.
 Click **Preview** at the top of the settings screen, or turn on test mode — administrators always see the gate in test mode.
 
 = Does the plugin store personal data or contact external services? =
-No. The plugin stores a small cookie (`age_verified`) in the visitor's browser to remember the answer. It does not store a date of birth and makes no requests to external services. The optional verification counter only stores daily totals (how many visitors passed and how many were turned away) in your own database — no IP addresses, no personal data. You can turn it off under Behaviour → Count verifications. Links to the documentation, the support forum, WordPress.org reviews, the tour video on YouTube and the Pro version are plain links you can choose to open; nothing is loaded from them until you click.
+No. The plugin stores a small cookie (`age_verified`) in the visitor's browser to remember the answer. It does not store a date of birth and makes no requests to external services. The optional verification counter only stores daily totals (how many visitors passed and how many were turned away) in your own database — no IP addresses, no personal data. You can turn it off under Behaviour → Count verifications. Links to the documentation, the support forum, WordPress.org reviews and the Pro version are plain links you can choose to open; nothing is loaded from them until you click.
 
 = Can I keep some pages free of the popup? =
 Yes. Tick them under Behaviour → Pages without the popup, or use the “Age verification” box in the editor of any post, page or product. These pages stay open after an upgrade to Pro too.
@@ -98,8 +147,15 @@ Yes. The plugin uses the text domain `advanced-age-verification-popup`, and the 
 6. Settings: Behaviour tab with test mode and pages without the popup.
 7. Setup wizard.
 8. Free vs Pro comparison.
+9. Read-only preview of the Pro settings.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: Read-only previews of every Advanced Age Verification Pro screen (Verification & Rules, Geo-Location, WooCommerce, Design & Themes, Security & Lockout, Schedule & A/B Test, Integrations & Access, Rules & Compatibility, Advanced & Tools, Compliance Logs, Analytics and Identity Requests) in the settings sidebar. Nothing in a preview is saved or run.
+* New: A complete Free vs Pro comparison with a "Preview the settings" link for each Pro feature.
+* Tweak: The Pro verification methods on the General tab now open their settings preview.
+* Tweak: Removed the large Pro banner and the tour video link from the top of the settings screen, so your settings come first.
 
 = 1.3.1 =
 * New: Links in the popup subtitle and warning line, for example to your terms and conditions or privacy policy.
@@ -179,6 +235,9 @@ Yes. The plugin uses the text domain `advanced-age-verification-popup`, and the 
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+See every Pro setting in read-only previews and a full Free vs Pro comparison. No changes to your popup.
 
 = 1.3.1 =
 Add links to your terms and privacy policy in the popup. Linked pages stay open for visitors.

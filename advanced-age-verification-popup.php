@@ -3,11 +3,10 @@
  * Plugin Name:       Advanced Age Verification Popup
  * Plugin URI:        https://wordpress.org/plugins/advanced-age-verification-popup/
  * Description:       A fast, cache-friendly age verification popup for WordPress and WooCommerce with Yes / No buttons or a Day / Month / Year date-of-birth check.
- * Version:           1.3.1
+ * Version:           1.4.0
  * Requires at least: 5.0
- * Tested up to:      7.1
  * Requires PHP:      7.4
- * Author:            Yeasin
+ * Author:            YeasinWP
  * Author URI:        https://yeasinwp.com
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,13 +18,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AVP_FREE_VERSION', '1.3.1' );
+define( 'AVP_FREE_VERSION', '1.4.0' );
 define( 'AVP_FREE_FILE', __FILE__ );
 define( 'AVP_FREE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AVP_FREE_URL', plugin_dir_url( __FILE__ ) );
 define( 'AVP_FREE_PRO_URL', 'https://yeasinwp.com/plugin/advanced-age-verification-pro' );
 define( 'AVP_FREE_DOCS_URL', 'https://yeasinwp.com/docs/advanced-age-verification-pro?v=free' );
-define( 'AVP_FREE_VIDEO_URL', 'https://youtu.be/fw-uk0RWs8A' );
 define( 'AVP_FREE_UPGRADE_URL', 'https://yeasinwp.com/docs/advanced-age-verification-pro/upgrading-to-pro' );
 
 /**

@@ -15,11 +15,11 @@ jQuery(function ($) {
     }
 
     /* ---------- Tabs ---------- */
-    var TABS = ['general', 'content', 'design', 'rules', 'pro'];
+    var TABS = $('.avpf-pane').map(function () { return $(this).data('pane'); }).get();
     function showTab(id) {
         if (TABS.indexOf(id) === -1) { id = 'general'; }
-        $('.avpf-spot').toggleClass('is-hidden', id === 'pro');
-        $('.avpf-savebar').prop('hidden', id === 'pro');
+        var noSave = id === 'pro' || $('.avpf-pane[data-pane="' + id + '"]').hasClass('avpf-pane-locked');
+        $('.avpf-savebar').prop('hidden', noSave);
         $('.avpf-pane').prop('hidden', true).filter('[data-pane="' + id + '"]').prop('hidden', false);
         $('.avpf-nav-link').removeClass('is-on').attr('aria-current', null).filter('[data-tab="' + id + '"]').addClass('is-on').attr('aria-current', 'page');
         $form.find('[name="_wp_http_referer"]').val(function (i, v) { return String(v).split('#')[0] + '#tab-' + id; });
@@ -27,20 +27,53 @@ jQuery(function ($) {
     }
     $(document).on('click', '.avpf-nav-link, [data-tab-link]', function (e) {
         e.preventDefault();
+        closeUnlock();
         showTab($(this).data('tab') || $(this).data('tab-link'));
         $('html, body').scrollTop(0);
     });
     showTab((location.hash || '').replace('#tab-', ''));
+    $(window).on('hashchange', function () {
+        var id = (location.hash || '').replace('#tab-', '');
+        if (TABS.indexOf(id) !== -1 && !$('.avpf-pane[data-pane="' + id + '"]').is(':visible')) { closeUnlock(); showTab(id); $('html, body').scrollTop(0); }
+    });
 
-    /* ---------- Pro spotlight (collapsible, remembered in this browser) ---------- */
-    var SPOT = 'avpf_spot_min';
-    function spot(min) {
-        $('.avpf-spot').toggleClass('is-min', min);
-        $('.avpf-spot-full .avpf-spot-toggle').attr('aria-expanded', min ? 'false' : 'true');
-        try { if (min) { localStorage.setItem(SPOT, '1'); } else { localStorage.removeItem(SPOT); } } catch (e) {}
+    /* ---------- Pro previews: the unlock window (nothing in a Pro preview is saved) ---------- */
+    var PRO = A.pro || {}, $um = $('.avpf-umodal'), umLast = null;
+    function closeUnlock() {
+        if (!$um.length || $um.prop('hidden')) { return; }
+        $um.prop('hidden', true);
+        $(document).off('keydown.avpfum');
+        if (umLast) { $(umLast).trigger('focus'); umLast = null; }
     }
-    try { if (localStorage.getItem(SPOT) === '1') { $('.avpf-spot').addClass('is-min'); } } catch (e) {}
-    $(document).on('click', '.avpf-spot-toggle', function () { spot(!$('.avpf-spot').hasClass('is-min')); });
+    function openUnlock(tab, feature, from) {
+        var d = PRO[tab];
+        if (!d || !$um.length) { return; }
+        umLast = from || document.activeElement;
+        $um.find('#avpf-um-title').text(feature || d.t);
+        $um.find('.avpf-um-desc').text(d.d);
+        $um.find('.avpf-um-list').empty().append($.map(d.b || [], function (b) { return $('<li></li>').text(b); }));
+        $um.find('.avpf-um-go').attr('href', d.u + '&utm_content=' + encodeURIComponent(tab + '-card'));
+        $um.prop('hidden', false);
+        $um.find('.avpf-um-go').trigger('focus');
+        $(document).on('keydown.avpfum', function (e) {
+            if (e.key === 'Escape') { closeUnlock(); return; }
+            if (e.key === 'Tab') {
+                var $f = $um.find('a, button').filter(':visible'), first = $f.first()[0], last = $f.last()[0];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
+        });
+    }
+    $(document).on('click', '[data-pro-card]', function (e) {
+        if ($(e.target).closest('a').length) { return; }
+        var $c = $(this), tab = $c.closest('.avpf-pane').data('pane');
+        var name = $.trim($c.children('h3').clone().children().remove().end().text());
+        openUnlock(tab, name, $c.find('.avpf-lock-cta')[0]);
+    });
+    $um.on('click', function (e) { if (e.target === this) { closeUnlock(); } });
+    $um.on('click', '.avpf-um-x', closeUnlock);
+
+    try { localStorage.removeItem('avpf_spot_min'); } catch (e) {} // left over from the removed Pro banner
 
     /* ---------- Review request ---------- */
     $(document).on('click', '[data-review]', function () {

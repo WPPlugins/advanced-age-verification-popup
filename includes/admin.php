@@ -7,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once AVP_FREE_DIR . 'includes/pro-preview.php';
+
 add_action( 'admin_menu', 'avp_free_admin_menu' );
 function avp_free_admin_menu() {
 	add_menu_page(
@@ -79,13 +81,14 @@ function avp_free_admin_assets() {
 	if ( ! avp_free_is_screen() ) {
 		return;
 	}
-	$ver = AVP_FREE_VERSION;
+	// File time in the version, so browsers and CDNs never keep an old copy after an update.
+	$ver = AVP_FREE_VERSION . '.' . (int) filemtime( AVP_FREE_DIR . 'assets/css/admin.css' );
 	wp_enqueue_style( 'avp-free-admin', AVP_FREE_URL . 'assets/css/admin.css', array( 'wp-color-picker' ), $ver );
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which admin screen is open.
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 	if ( 'age-verification' === $page ) {
 		wp_enqueue_media();
-		wp_enqueue_script( 'avp-free-admin', AVP_FREE_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), $ver, true );
+		wp_enqueue_script( 'avp-free-admin', AVP_FREE_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), AVP_FREE_VERSION . '.' . (int) filemtime( AVP_FREE_DIR . 'assets/js/admin.js' ), true );
 		$fresh = get_option( 'avp_wizard_done' ) !== '1' && get_option( 'avp_title', false ) === false;
 		wp_localize_script(
 			'avp-free-admin',
@@ -100,6 +103,7 @@ function avp_free_admin_assets() {
 				'showWizard' => $fresh || isset( $_GET['avp_wizard'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 				'styles'     => avp_free_color_styles(),
 				'tokens' => avp_free_link_tokens(),
+				'pro'        => avp_free_pro_modal_data(),
 				'linkText' => __( 'link text', 'advanced-age-verification-popup' ),
 				'i18n'       => array(
 					'saved'       => __( 'All changes saved', 'advanced-age-verification-popup' ),
@@ -221,9 +225,29 @@ function avp_free_icon( $name, $size = 18 ) {
 		'arrow'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 		'sparkle'  => '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
 		'page'     => '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+		'calendar' => '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+		'tools'    => '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+		'camera'   => '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+		'upload'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
 	);
 	$size = absint( $size );
 	return '<svg viewBox="0 0 24 24" width="' . $size . '" height="' . $size . '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( isset( $paths[ $name ] ) ? $paths[ $name ] : '' ) . '</svg>';
+}
+
+/** SVG tags and attributes used by the icons (for wp_kses). */
+function avp_free_svg_allowed() {
+	return array(
+		'svg'    => array( 'viewbox' => true, 'width' => true, 'height' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true, 'aria-hidden' => true, 'focusable' => true ),
+		'path'   => array( 'd' => true ),
+		'circle' => array( 'cx' => true, 'cy' => true, 'r' => true ),
+		'rect'   => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true ),
+		'span'   => array( 'class' => true, 'role' => true, 'aria-label' => true ),
+	);
+}
+
+/** Print an icon. */
+function avp_free_icon_e( $name, $size = 18 ) {
+	echo wp_kses( avp_free_icon( $name, $size ), avp_free_svg_allowed() );
 }
 
 /** Shared page header (settings screen and Free vs Pro page). */
@@ -231,7 +255,7 @@ function avp_free_header( $on_settings = true ) {
 	?>
 	<header class="avpf-header">
 		<div class="avpf-brand">
-			<span class="avpf-logo"><?php echo avp_free_icon( 'shield', 26 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped -- static SVG. ?></span>
+			<span class="avpf-logo"><?php avp_free_icon_e( 'shield', 26 ); ?></span>
 			<div>
 				<p class="avpf-name"><?php esc_html_e( 'Advanced Age Verification', 'advanced-age-verification-popup' ); ?> <span class="avpf-badge"><?php echo esc_html( 'FREE v' . AVP_FREE_VERSION ); ?></span></p>
 				<p class="avpf-tagline"><?php esc_html_e( 'A fast, cache-friendly age gate for your site and WooCommerce store.', 'advanced-age-verification-popup' ); ?></p>
@@ -245,45 +269,9 @@ function avp_free_header( $on_settings = true ) {
 			<?php endif; ?>
 			<a class="avpf-btn-ghost" href="<?php echo esc_url( AVP_FREE_DOCS_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Docs', 'advanced-age-verification-popup' ); ?> ↗</a>
 			<a class="avpf-btn-ghost" href="<?php echo esc_url( add_query_arg( 'avp_preview', '1', home_url( '/' ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Preview', 'advanced-age-verification-popup' ); ?> ↗</a>
-			<a class="avpf-btn-pro" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php echo avp_free_icon( 'pro', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php esc_html_e( 'Get Pro', 'advanced-age-verification-popup' ); ?></a>
+			<a class="avpf-btn-pro" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php avp_free_icon_e( 'pro', 16 ); ?> <?php esc_html_e( 'Get Pro', 'advanced-age-verification-popup' ); ?></a>
 		</div>
 	</header>
-	<?php
-}
-
-/** Pro spotlight shown at the top of the settings screen (the visitor can collapse it). */
-function avp_free_spotlight() {
-	$tiles = array(
-		array( 'id', __( 'Real ID checks', 'advanced-age-verification-popup' ), __( 'Stripe Identity, Veriff, AgeChecker.Net and ID upload', 'advanced-age-verification-popup' ) ),
-		array( 'globe', __( 'Rules per country', 'advanced-age-verification-popup' ), __( 'Different age or check per country, US state or the EU', 'advanced-age-verification-popup' ) ),
-		array( 'cart', __( 'WooCommerce tools', 'advanced-age-verification-popup' ), __( 'Product gating, date of birth at checkout, order hold', 'advanced-age-verification-popup' ) ),
-		array( 'report', __( 'Compliance reports', 'advanced-age-verification-popup' ), __( 'Audit log, CSV and PDF reports, analytics', 'advanced-age-verification-popup' ) ),
-	);
-	?>
-	<section class="avpf-spot" aria-label="<?php esc_attr_e( 'Advanced Age Verification Pro', 'advanced-age-verification-popup' ); ?>">
-		<div class="avpf-spot-full">
-			<div class="avpf-spot-intro">
-				<span class="avpf-spot-eyebrow"><?php echo avp_free_icon( 'sparkle', 15 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php esc_html_e( 'Pro version', 'advanced-age-verification-popup' ); ?></span>
-				<h2><?php esc_html_e( 'Turn your age gate into full compliance', 'advanced-age-verification-popup' ); ?></h2>
-				<p><?php esc_html_e( 'Everything you set up here keeps working in Pro — install it and nothing has to be set up again.', 'advanced-age-verification-popup' ); ?></p>
-				<div class="avpf-spot-ctas">
-					<a class="avpf-btn-primary" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'advanced-age-verification-popup' ); ?> ↗</a>
-					<a class="avpf-spot-link" href="#tab-pro" data-tab-link="pro"><?php esc_html_e( 'Compare Free vs Pro', 'advanced-age-verification-popup' ); ?> <?php echo avp_free_icon( 'arrow', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></a>
-					<a class="avpf-spot-link avpf-tour" href="<?php echo esc_url( AVP_FREE_VIDEO_URL ); ?>" target="_blank" rel="noopener"><span class="avpf-play" aria-hidden="true">▶</span> <?php esc_html_e( 'Watch the 1-minute tour', 'advanced-age-verification-popup' ); ?></a>
-				</div>
-			</div>
-			<ul class="avpf-spot-tiles">
-				<?php foreach ( $tiles as $t ) : ?>
-					<li><span class="avpf-spot-ic"><?php echo avp_free_icon( $t[0], 22 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span><b><?php echo esc_html( $t[1] ); ?></b><span><?php echo esc_html( $t[2] ); ?></span></li>
-				<?php endforeach; ?>
-			</ul>
-			<button type="button" class="avpf-spot-toggle" aria-expanded="true"><span class="screen-reader-text"><?php esc_html_e( 'Collapse', 'advanced-age-verification-popup' ); ?></span>×</button>
-		</div>
-		<div class="avpf-spot-mini">
-			<span><?php echo avp_free_icon( 'sparkle', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <b><?php esc_html_e( 'Pro:', 'advanced-age-verification-popup' ); ?></b> <?php esc_html_e( 'real ID checks, rules per country, WooCommerce tools and compliance reports.', 'advanced-age-verification-popup' ); ?></span>
-			<span class="avpf-spot-mini-actions"><a href="#tab-pro" data-tab-link="pro"><?php esc_html_e( 'Compare', 'advanced-age-verification-popup' ); ?></a><button type="button" class="avpf-spot-toggle" aria-expanded="false"><?php esc_html_e( 'Show', 'advanced-age-verification-popup' ); ?></button></span>
-		</div>
-	</section>
 	<?php
 }
 
@@ -416,16 +404,16 @@ function avp_free_settings_page() {
 	<div class="wrap avpf">
 		<h1 class="screen-reader-text"><?php esc_html_e( 'Age Verification', 'advanced-age-verification-popup' ); ?></h1>
 		<?php avp_free_header(); ?>
-		<?php avp_free_spotlight(); ?>
 
 		<div class="avpf-shell">
 			<nav class="avpf-nav" aria-label="<?php esc_attr_e( 'Settings sections', 'advanced-age-verification-popup' ); ?>">
 				<p class="avpf-nav-label"><?php esc_html_e( 'Settings', 'advanced-age-verification-popup' ); ?></p>
 				<?php foreach ( $tabs as $id => $tab ) : ?>
-					<a href="#tab-<?php echo esc_attr( $id ); ?>" class="avpf-nav-link" data-tab="<?php echo esc_attr( $id ); ?>"><?php echo avp_free_icon( $id ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?><span><?php echo esc_html( $tab[0] ); ?></span></a>
+					<a href="#tab-<?php echo esc_attr( $id ); ?>" class="avpf-nav-link" data-tab="<?php echo esc_attr( $id ); ?>"><?php avp_free_icon_e( $id ); ?><span><?php echo esc_html( $tab[0] ); ?></span></a>
 				<?php endforeach; ?>
+				<?php avp_free_pro_nav(); ?>
 				<p class="avpf-nav-label"><?php esc_html_e( 'Upgrade', 'advanced-age-verification-popup' ); ?></p>
-				<a href="#tab-pro" class="avpf-nav-link avpf-nav-pro" data-tab="pro"><?php echo avp_free_icon( 'pro' ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Free vs Pro', 'advanced-age-verification-popup' ); ?></span></a>
+				<a href="#tab-pro" class="avpf-nav-link avpf-nav-pro" data-tab="pro"><?php avp_free_icon_e( 'pro' ); ?><span><?php esc_html_e( 'Free vs Pro', 'advanced-age-verification-popup' ); ?></span></a>
 				<div class="avpf-help-card">
 					<p class="avpf-help-title"><?php esc_html_e( 'Need a hand?', 'advanced-age-verification-popup' ); ?></p>
 					<p><?php esc_html_e( 'Step-by-step guides for every setting.', 'advanced-age-verification-popup' ); ?></p>
@@ -445,15 +433,15 @@ function avp_free_settings_page() {
 
 						<div class="avpf-stats">
 							<div class="avpf-stat avpf-stat-status">
-								<span class="avpf-stat-ic <?php echo $test ? 'is-warn' : 'is-ok'; ?>"><?php echo avp_free_icon( 'status', 22 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+								<span class="avpf-stat-ic <?php echo $test ? 'is-warn' : 'is-ok'; ?>"><?php avp_free_icon_e( 'status', 22 ); ?></span>
 								<div><p class="avpf-stat-label"><?php esc_html_e( 'Status', 'advanced-age-verification-popup' ); ?></p><p class="avpf-stat-value"><?php echo $test ? esc_html__( 'Test mode', 'advanced-age-verification-popup' ) : esc_html__( 'Live', 'advanced-age-verification-popup' ); ?></p><p class="avpf-stat-sub"><?php echo $test ? esc_html__( 'Only administrators see the gate', 'advanced-age-verification-popup' ) : esc_html__( 'Visitors see the gate', 'advanced-age-verification-popup' ); ?></p></div>
 							</div>
 							<div class="avpf-stat">
-								<span class="avpf-stat-ic is-ok"><?php echo avp_free_icon( 'pass', 22 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+								<span class="avpf-stat-ic is-ok"><?php avp_free_icon_e( 'pass', 22 ); ?></span>
 								<div><p class="avpf-stat-label"><?php esc_html_e( 'Verified visitors', 'advanced-age-verification-popup' ); ?></p><p class="avpf-stat-value"><?php echo esc_html( number_format_i18n( $stats['pass'] ) ); ?></p><p class="avpf-stat-sub"><?php esc_html_e( 'Last 30 days', 'advanced-age-verification-popup' ); ?></p></div>
 							</div>
 							<div class="avpf-stat">
-								<span class="avpf-stat-ic is-bad"><?php echo avp_free_icon( 'block', 22 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+								<span class="avpf-stat-ic is-bad"><?php avp_free_icon_e( 'block', 22 ); ?></span>
 								<div><p class="avpf-stat-label"><?php esc_html_e( 'Turned away', 'advanced-age-verification-popup' ); ?></p><p class="avpf-stat-value"><?php echo esc_html( number_format_i18n( $stats['fail'] ) ); ?></p><p class="avpf-stat-sub"><?php esc_html_e( 'Under-age or chose to leave', 'advanced-age-verification-popup' ); ?></p></div>
 							</div>
 							<div class="avpf-stat avpf-stat-pro">
@@ -462,8 +450,8 @@ function avp_free_settings_page() {
 										<i style="height:<?php echo esc_attr( max( 6, round( ( $d['p'] + $d['f'] ) / $max_bar * 100 ) ) ); ?>%"></i>
 									<?php endforeach; ?>
 								</div>
-								<p class="avpf-stat-label"><?php echo avp_free_icon( 'lock', 14 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php esc_html_e( 'Full analytics in Pro', 'advanced-age-verification-popup' ); ?></p>
-								<p class="avpf-stat-sub"><?php esc_html_e( 'Pass rate by country, device and page, plus PDF reports.', 'advanced-age-verification-popup' ); ?> <a href="#tab-pro" data-tab-link="pro"><?php esc_html_e( 'See Pro', 'advanced-age-verification-popup' ); ?></a></p>
+								<p class="avpf-stat-label"><?php avp_free_icon_e( 'lock', 14 ); ?> <?php esc_html_e( 'Full analytics in Pro', 'advanced-age-verification-popup' ); ?></p>
+								<p class="avpf-stat-sub"><?php esc_html_e( 'Pass rate by country, device and page, plus PDF reports.', 'advanced-age-verification-popup' ); ?> <a href="#tab-analytics" data-tab-link="analytics"><?php esc_html_e( 'See Pro', 'advanced-age-verification-popup' ); ?></a></p>
 							</div>
 						</div>
 
@@ -485,11 +473,20 @@ function avp_free_settings_page() {
 												<b><?php echo esc_html( $m[0] ); ?></b><span><?php echo esc_html( $m[1] ); ?></span>
 											</label>
 										<?php endforeach; ?>
-										<div class="avpf-method is-locked" aria-disabled="true">
-											<span class="avpf-method-lock"><?php echo avp_free_icon( 'id', 18 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
-											<b><?php esc_html_e( 'ID document check', 'advanced-age-verification-popup' ); ?> <span class="avpf-pro-pill">PRO</span></b>
-											<span><?php esc_html_e( 'Stripe Identity, Veriff, AgeChecker.Net or manual ID upload with a review queue.', 'advanced-age-verification-popup' ); ?> <a href="#tab-pro" data-tab-link="pro"><?php esc_html_e( 'Learn more', 'advanced-age-verification-popup' ); ?></a></span>
-										</div>
+										<?php
+										$locked = array(
+											array( 'upload', __( 'Manual ID document upload', 'advanced-age-verification-popup' ), __( 'Visitors upload an ID; you approve or reject it in a review queue.', 'advanced-age-verification-popup' ) ),
+											array( 'id', __( 'ID check with a provider', 'advanced-age-verification-popup' ), __( 'Stripe Identity, Veriff, AgeChecker.Net or the EU Digital Identity Wallet check the ID automatically.', 'advanced-age-verification-popup' ) ),
+											array( 'camera', __( 'AI face age estimation', 'advanced-age-verification-popup' ), __( 'A quick camera check on the visitor’s device, with a QR hand-off to the phone.', 'advanced-age-verification-popup' ) ),
+										);
+										foreach ( $locked as $lm ) :
+											?>
+											<a class="avpf-method is-locked" href="#tab-verification" data-tab-link="verification">
+												<span class="avpf-method-lock"><?php avp_free_icon_e( $lm[0], 18 ); ?></span>
+												<b><?php echo esc_html( $lm[1] ); ?> <span class="avpf-pro-pill">PRO</span></b>
+												<span><?php echo esc_html( $lm[2] ); ?> <u><?php esc_html_e( 'See the settings', 'advanced-age-verification-popup' ); ?></u></span>
+											</a>
+										<?php endforeach; ?>
 									</div>
 								</div>
 								<div class="avpf-card">
@@ -512,17 +509,17 @@ function avp_free_settings_page() {
 										</select>
 										<input type="url" id="avp_redirect_url" name="avp_redirect_url" value="<?php echo esc_attr( $redirect ); ?>" class="avpf-input avpf-redirect-url" placeholder="https://www.google.com" aria-label="<?php esc_attr_e( 'Redirect address', 'advanced-age-verification-popup' ); ?>" />
 										<p class="avpf-desc"><?php esc_html_e( 'Pick one of your pages (for example a friendly “Sorry, come back later” page) or enter any address. Used when a visitor is too young or clicks the exit button.', 'advanced-age-verification-popup' ); ?></p>
-										<p class="avpf-sorry"><button type="button" class="avpf-btn-ghost avpf-sorry-create"><?php echo avp_free_icon( 'page', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php esc_html_e( 'Create a “Sorry” page for me', 'advanced-age-verification-popup' ); ?></button> <span class="avpf-desc"><?php esc_html_e( 'One click: a friendly page is published, kept free of the popup and selected here.', 'advanced-age-verification-popup' ); ?></span></p>
+										<p class="avpf-sorry"><button type="button" class="avpf-btn-ghost avpf-sorry-create"><?php avp_free_icon_e( 'page', 16 ); ?> <?php esc_html_e( 'Create a “Sorry” page for me', 'advanced-age-verification-popup' ); ?></button> <span class="avpf-desc"><?php esc_html_e( 'One click: a friendly page is published, kept free of the popup and selected here.', 'advanced-age-verification-popup' ); ?></span></p>
 									</div>
 								</div>
 								<?php if ( class_exists( 'WooCommerce' ) ) : ?>
 									<div class="avpf-card avpf-woo">
-										<span class="avpf-woo-ic"><?php echo avp_free_icon( 'cart', 24 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+										<span class="avpf-woo-ic"><?php avp_free_icon_e( 'cart', 24 ); ?></span>
 										<div>
 											<h3><?php esc_html_e( 'Running a WooCommerce store?', 'advanced-age-verification-popup' ); ?></h3>
 											<p class="avpf-desc"><?php esc_html_e( 'Pro asks for the date of birth at checkout, gates only the products or categories that need it, lets visitors browse and verify when they add to cart, and holds suspicious orders for review.', 'advanced-age-verification-popup' ); ?></p>
 										</div>
-										<a class="avpf-btn-pro" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See WooCommerce tools', 'advanced-age-verification-popup' ); ?> ↗</a>
+										<a class="avpf-btn-pro" href="#tab-woocommerce" data-tab-link="woocommerce"><?php avp_free_icon_e( 'lock', 15 ); ?> <?php esc_html_e( 'See WooCommerce tools', 'advanced-age-verification-popup' ); ?></a>
 									</div>
 								<?php endif; ?>
 							</div>
@@ -622,12 +619,12 @@ foreach ( array( 'terms', 'privacy' ) as $avp_k ) {
 							</div>
 						</div>
 						<div class="avpf-card avpf-upsell">
-							<span class="avpf-woo-ic"><?php echo avp_free_icon( 'palette', 24 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+							<span class="avpf-woo-ic"><?php avp_free_icon_e( 'palette', 24 ); ?></span>
 							<div>
 								<h3><?php esc_html_e( 'Want a premium look?', 'advanced-age-verification-popup' ); ?></h3>
 								<p class="avpf-desc"><?php esc_html_e( 'Pro adds designer templates for wine, vape and CBD stores, split-screen and bottom-bar layouts, Google Fonts, background images or video and entrance animations.', 'advanced-age-verification-popup' ); ?></p>
 							</div>
-							<a class="avpf-btn-pro" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See Pro designs', 'advanced-age-verification-popup' ); ?> ↗</a>
+							<a class="avpf-btn-pro" href="#tab-prodesign" data-tab-link="prodesign"><?php avp_free_icon_e( 'lock', 15 ); ?> <?php esc_html_e( 'See Pro designs', 'advanced-age-verification-popup' ); ?></a>
 						</div>
 					</section>
 
@@ -666,14 +663,17 @@ foreach ( array( 'terms', 'privacy' ) as $avp_k ) {
 						</div>
 
 						<div class="avpf-card avpf-upsell">
-							<span class="avpf-woo-ic"><?php echo avp_free_icon( 'globe', 24 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+							<span class="avpf-woo-ic"><?php avp_free_icon_e( 'globe', 24 ); ?></span>
 							<div>
 								<h3><?php esc_html_e( 'Only show the gate where it is needed', 'advanced-age-verification-popup' ); ?></h3>
 								<p class="avpf-desc"><?php esc_html_e( 'Pro shows the gate only in the countries that require it, hides parts of a page with a block, Elementor widget or shortcode, gates single products, schedules the gate and locks out repeat attempts.', 'advanced-age-verification-popup' ); ?></p>
 							</div>
-							<a class="avpf-btn-pro" href="#tab-pro" data-tab-link="pro"><?php esc_html_e( 'Compare plans', 'advanced-age-verification-popup' ); ?></a>
+							<a class="avpf-btn-pro" href="#tab-compat" data-tab-link="compat"><?php avp_free_icon_e( 'lock', 15 ); ?> <?php esc_html_e( 'See the rules in Pro', 'advanced-age-verification-popup' ); ?></a>
 						</div>
 					</section>
+
+					<?php /* ---------------- Pro previews (read-only, nothing is saved) ---------------- */ ?>
+					<?php avp_free_pro_panes(); ?>
 
 					<?php /* ---------------- Free vs Pro ---------------- */ ?>
 					<section id="tab-pro" class="avpf-pane" data-pane="pro" hidden>
@@ -687,6 +687,7 @@ foreach ( array( 'terms', 'privacy' ) as $avp_k ) {
 				</form>
 			</div>
 		</div>
+		<?php avp_free_pro_modal(); ?>
 	</div>
 	<?php
 }
@@ -695,7 +696,7 @@ foreach ( array( 'terms', 'privacy' ) as $avp_k ) {
 function avp_free_pro_compare() {
 	$yes = true;
 	$no  = false;
-	// Each group: icon, title, rows of [ feature, description, free (bool|string), pro (bool|string) ].
+	// Each group: icon, title, rows of [ feature, description, free (bool|string), pro (bool|string), Pro preview tab (optional) ].
 	$groups = array(
 		array(
 			'shield',
@@ -704,22 +705,26 @@ function avp_free_pro_compare() {
 				array( __( 'Yes / No buttons', 'advanced-age-verification-popup' ), __( 'One click to confirm the visitor is old enough.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Date of birth check', 'advanced-age-verification-popup' ), __( 'Day / Month / Year fields in the visitor’s own language and order.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Any minimum age', 'advanced-age-verification-popup' ), __( '18, 21 or any age your products need.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Real ID checks', 'advanced-age-verification-popup' ), __( 'Stripe Identity, Veriff or AgeChecker.Net confirm the visitor’s ID and selfie.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'ID document upload', 'advanced-age-verification-popup' ), __( 'Visitors upload an ID; you approve or reject it in a review queue.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Lockout after a failed check', 'advanced-age-verification-popup' ), __( 'Stops under-age visitors from simply trying another birthday.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'ID check with a provider', 'advanced-age-verification-popup' ), __( 'Stripe Identity, Veriff or AgeChecker.Net check the ID document and a selfie.', 'advanced-age-verification-popup' ), $no, $yes, 'verification' ),
+				array( __( 'EU Digital Identity Wallet / OpenID Connect', 'advanced-age-verification-popup' ), __( 'Accept age proofs from the EU wallet or any OpenID Connect provider.', 'advanced-age-verification-popup' ), $no, $yes, 'verification' ),
+				array( __( 'AI face age estimation', 'advanced-age-verification-popup' ), __( 'Camera check on the visitor’s device with a QR hand-off to the phone and a stronger check when needed.', 'advanced-age-verification-popup' ), $no, $yes, 'verification' ),
+				array( __( 'ID document upload with review queue', 'advanced-age-verification-popup' ), __( 'Visitors upload an ID; you approve or reject it. AI pre-check helps you review faster.', 'advanced-age-verification-popup' ), $no, $yes, 'identity' ),
+				array( __( 'Strict content gating', 'advanced-age-verification-popup' ), __( 'Page content is only sent after the visitor has passed.', 'advanced-age-verification-popup' ), $no, $yes, 'verification' ),
 			),
 		),
 		array(
 			'globe',
-			__( 'Where the gate shows', 'advanced-age-verification-popup' ),
+			__( 'Where and when the gate shows', 'advanced-age-verification-popup' ),
 			array(
 				array( __( 'Whole site', 'advanced-age-verification-popup' ), __( 'One gate for every page of your site.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Pages without the popup', 'advanced-age-verification-popup' ), __( 'Keep pages such as your privacy policy or contact page open.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Skip for logged-in users and search engines', 'advanced-age-verification-popup' ), __( 'Customers aren’t asked twice and your pages stay indexed.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Rules per country, US state or the EU', 'advanced-age-verification-popup' ), __( 'A different minimum age or check for each region.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Show only in some countries, block regions and VPNs', 'advanced-age-verification-popup' ), __( 'Only ask visitors from places that require it.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Hide parts of a page', 'advanced-age-verification-popup' ), __( 'Gutenberg block, Elementor widget and shortcode for age-restricted content.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Strict gate per page and scheduling', 'advanced-age-verification-popup' ), __( 'Hide a page’s content until verified, or run the gate only at certain times.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'Rules per country, US state or the EU', 'advanced-age-verification-popup' ), __( 'A different minimum age or check for each region.', 'advanced-age-verification-popup' ), $no, $yes, 'verification' ),
+				array( __( 'Show only in some countries, block regions and VPNs', 'advanced-age-verification-popup' ), __( 'Only ask visitors from places that require it.', 'advanced-age-verification-popup' ), $no, $yes, 'geolocation' ),
+				array( __( 'Show only on some paths', 'advanced-age-verification-popup' ), __( 'For example only on /shop/* — or everywhere except some paths.', 'advanced-age-verification-popup' ), $no, $yes, 'compat' ),
+				array( __( 'Hide parts of a page', 'advanced-age-verification-popup' ), __( 'Gutenberg block, Elementor widget and shortcode for age-restricted content.', 'advanced-age-verification-popup' ), $no, $yes, 'compat' ),
+				array( __( 'Schedule the gate', 'advanced-age-verification-popup' ), __( 'Run it between two dates, on some days or at some hours.', 'advanced-age-verification-popup' ), $no, $yes, 'schedule' ),
+				array( __( 'Ask again after 1–24 months', 'advanced-age-verification-popup' ), __( 'A fresh check from time to time, as some alcohol and vape rules expect.', 'advanced-age-verification-popup' ), $no, $yes, 'compat' ),
 			),
 		),
 		array(
@@ -727,10 +732,11 @@ function avp_free_pro_compare() {
 			__( 'WooCommerce', 'advanced-age-verification-popup' ),
 			array(
 				array( __( 'Works on shop, cart and checkout', 'advanced-age-verification-popup' ), __( 'The site-wide gate covers your whole store.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Gate single products or categories', 'advanced-age-verification-popup' ), __( 'Only age-restricted products ask for verification.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Verify when adding to cart', 'advanced-age-verification-popup' ), __( 'Visitors browse freely and verify only when they buy.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Date of birth at checkout', 'advanced-age-verification-popup' ), __( 'Saved on the order for your records.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Order hold and adult-signature notice', 'advanced-age-verification-popup' ), __( 'Hold unverified orders and remind couriers to check ID.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'Gate products, categories, tags or shipping classes', 'advanced-age-verification-popup' ), __( 'Only age-restricted products ask for verification.', 'advanced-age-verification-popup' ), $no, $yes, 'woocommerce' ),
+				array( __( 'Verify at cart or checkout only', 'advanced-age-verification-popup' ), __( 'Visitors browse freely and verify only when they buy.', 'advanced-age-verification-popup' ), $no, $yes, 'woocommerce' ),
+				array( __( 'Date of birth at checkout', 'advanced-age-verification-popup' ), __( 'Checked on your server and saved on the order. Classic checkout and Checkout block.', 'advanced-age-verification-popup' ), $no, $yes, 'woocommerce' ),
+				array( __( 'Minimum age per product or category', 'advanced-age-verification-popup' ), __( 'For example 18 for wine and 21 for spirits.', 'advanced-age-verification-popup' ), $no, $yes, 'woocommerce' ),
+				array( __( 'Order hold and adult-signature notice', 'advanced-age-verification-popup' ), __( 'Hold unverified orders and tell couriers to check ID — in emails and packing slips too.', 'advanced-age-verification-popup' ), $no, $yes, 'woocommerce' ),
 			),
 		),
 		array(
@@ -739,36 +745,55 @@ function avp_free_pro_compare() {
 			array(
 				array( __( 'Colour styles, logo and your own texts', 'advanced-age-verification-popup' ), __( 'Five ready-made styles or your own colours.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Live preview and setup wizard', 'advanced-age-verification-popup' ), __( 'See every change before you save.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Multilingual (WPML and Polylang)', 'advanced-age-verification-popup' ), __( 'Translate every popup text.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Designer templates and layouts', 'advanced-age-verification-popup' ), __( 'Templates for wine, vape and CBD stores; split-screen and bottom-bar layouts.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Fonts, background image or video, animations', 'advanced-age-verification-popup' ), __( 'Match the gate to your brand.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'Links to your terms and privacy policy', 'advanced-age-verification-popup' ), __( 'One click adds them to the popup text.', 'advanced-age-verification-popup' ), $yes, $yes ),
+				array( __( 'Quick start by industry and designer templates', 'advanced-age-verification-popup' ), __( 'Wine, spirits, vape, CBD, gaming and cigar looks in one click.', 'advanced-age-verification-popup' ), $no, $yes, 'prodesign' ),
+				array( __( 'Split-screen and bottom-bar layouts', 'advanced-age-verification-popup' ), __( 'More than a centered popup.', 'advanced-age-verification-popup' ), $no, $yes, 'prodesign' ),
+				array( __( 'Fonts, background image or video, animations', 'advanced-age-verification-popup' ), __( 'Self-hosted fonts — nothing is loaded from Google.', 'advanced-age-verification-popup' ), $no, $yes, 'prodesign' ),
+				array( __( 'Close button, glass effect, custom CSS and JS', 'advanced-age-verification-popup' ), __( 'Fine control for agencies and developers.', 'advanced-age-verification-popup' ), $no, $yes, 'prodesign' ),
+				array( __( 'A/B test two versions of the popup', 'advanced-age-verification-popup' ), __( 'Find the title and colours that keep the most visitors.', 'advanced-age-verification-popup' ), $no, $yes, 'schedule' ),
+			),
+		),
+		array(
+			'lock',
+			__( 'Security & privacy', 'advanced-age-verification-popup' ),
+			array(
+				array( __( 'Cache and SEO friendly', 'advanced-age-verification-popup' ), __( 'Works with WP Rocket, LiteSpeed Cache, Cloudflare and server caching.', 'advanced-age-verification-popup' ), $yes, $yes ),
+				array( __( 'Lockout after a failed check', 'advanced-age-verification-popup' ), __( 'Stops under-age visitors from simply trying another birthday.', 'advanced-age-verification-popup' ), $no, $yes, 'security' ),
+				array( __( 'Signed, server-side verification', 'advanced-age-verification-popup' ), __( 'A pass that can’t be faked with a hand-made cookie.', 'advanced-age-verification-popup' ), $no, $yes, 'security' ),
+				array( __( 'Bot protection (Turnstile or reCAPTCHA v3)', 'advanced-age-verification-popup' ), __( 'Keeps bots and scrapers out.', 'advanced-age-verification-popup' ), $no, $yes, 'security' ),
+				array( __( 'Encrypted ID vault and automatic deletion', 'advanced-age-verification-popup' ), __( 'GDPR-friendly storage with watermarks and retention rules.', 'advanced-age-verification-popup' ), $no, $yes, 'security' ),
 			),
 		),
 		array(
 			'report',
 			__( 'Compliance & insights', 'advanced-age-verification-popup' ),
 			array(
-				array( __( 'Verification counter', 'advanced-age-verification-popup' ), __( 'Passed and turned-away totals for the last 30 days.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Full analytics', 'advanced-age-verification-popup' ), __( 'Pass rate by country, device and page; A/B testing.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Audit log, CSV and PDF reports', 'advanced-age-verification-popup' ), __( 'Proof of every check for inspections and payment providers.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Bot protection and signed verification', 'advanced-age-verification-popup' ), __( 'A cookie that can’t be faked.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'GA4 and Meta pixel events', 'advanced-age-verification-popup' ), __( 'Track verifications in your marketing tools.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'Verification counter and dashboard widget', 'advanced-age-verification-popup' ), __( 'Passed and turned-away totals for the last 30 days.', 'advanced-age-verification-popup' ), $yes, $yes ),
+				array( __( 'Full analytics', 'advanced-age-verification-popup' ), __( 'Pass rate and drop-offs by country, device, method and page.', 'advanced-age-verification-popup' ), $no, $yes, 'analytics' ),
+				array( __( 'Audit log, CSV and PDF reports', 'advanced-age-verification-popup' ), __( 'Proof of every check for inspections and payment providers.', 'advanced-age-verification-popup' ), $no, $yes, 'compliance' ),
+				array( __( 'Compliance assistant', 'advanced-age-verification-popup' ), __( 'Pick your products and country, get the recommended age and check.', 'advanced-age-verification-popup' ), $no, $yes, 'compliance' ),
+				array( __( 'Terms agreement with a record', 'advanced-age-verification-popup' ), __( 'A mandatory “I agree” box, logged for each visitor.', 'advanced-age-verification-popup' ), $no, $yes, 'compliance' ),
+				array( __( 'GA4 and Meta pixel events', 'advanced-age-verification-popup' ), __( 'Track verifications in your marketing tools.', 'advanced-age-verification-popup' ), $no, $yes, 'analytics' ),
 			),
 		),
 		array(
 			'plug',
 			__( 'Integrations & support', 'advanced-age-verification-popup' ),
 			array(
-				array( __( 'Cache friendly', 'advanced-age-verification-popup' ), __( 'Works with WP Rocket, LiteSpeed Cache, Cloudflare and server caching.', 'advanced-age-verification-popup' ), $yes, $yes ),
-				array( __( 'Webhooks and REST API', 'advanced-age-verification-popup' ), __( 'Send verification events to your own systems.', 'advanced-age-verification-popup' ), $no, $yes ),
-				array( __( 'Team access and multisite network settings', 'advanced-age-verification-popup' ), __( 'Let staff manage the gate without full admin rights.', 'advanced-age-verification-popup' ), $no, $yes ),
+				array( __( 'Multilingual (WPML and Polylang)', 'advanced-age-verification-popup' ), __( 'Translate every popup text.', 'advanced-age-verification-popup' ), $yes, $yes ),
+				array( __( 'Popup translated into 20+ languages', 'advanced-age-verification-popup' ), __( 'Built-in translations, no extra plugin needed.', 'advanced-age-verification-popup' ), $no, $yes, 'integrations' ),
+				array( __( 'Email and Slack alerts, weekly report', 'advanced-age-verification-popup' ), __( 'Know when an ID needs review.', 'advanced-age-verification-popup' ), $no, $yes, 'integrations' ),
+				array( __( 'Webhooks and REST API', 'advanced-age-verification-popup' ), __( 'Send verification events to Zapier, Make, n8n or your own app.', 'advanced-age-verification-popup' ), $no, $yes, 'integrations' ),
+				array( __( 'Team access and multisite network settings', 'advanced-age-verification-popup' ), __( 'Let staff manage the gate without full admin rights.', 'advanced-age-verification-popup' ), $no, $yes, 'integrations' ),
+				array( __( 'Import / export, smart asset loading, site health check', 'advanced-age-verification-popup' ), __( 'Tools for agencies and busy stores.', 'advanced-age-verification-popup' ), $no, $yes, 'tools' ),
+				array( __( 'Automatic updates', 'advanced-age-verification-popup' ), __( 'From WordPress.org for Free, from yeasinwp.com with your licence for Pro.', 'advanced-age-verification-popup' ), $yes, $yes ),
 				array( __( 'Support', 'advanced-age-verification-popup' ), __( 'How you get help.', 'advanced-age-verification-popup' ), __( 'Community forum', 'advanced-age-verification-popup' ), __( 'Priority email', 'advanced-age-verification-popup' ) ),
 			),
 		),
 	);
 	$cell = function ( $v ) {
 		if ( true === $v ) {
-			return '<span class="avpf-c-yes" role="img" aria-label="' . esc_attr__( 'Included', 'advanced-age-verification-popup' ) . '">' . avp_free_icon( 'check', 16 ) . '</span>';
+			return '<span class="avpf-c-yes" role="img" aria-label="' . esc_attr__( 'Included', 'advanced-age-verification-popup' ) . '">' . wp_kses( avp_free_icon( 'check', 16 ), avp_free_svg_allowed() ) . '</span>';
 		}
 		if ( false === $v ) {
 			return '<span class="avpf-c-no" role="img" aria-label="' . esc_attr__( 'Not included', 'advanced-age-verification-popup' ) . '">—</span>';
@@ -784,33 +809,35 @@ function avp_free_pro_compare() {
 	);
 	$pro_list = array(
 		__( 'Everything in Free', 'advanced-age-verification-popup' ),
-		__( 'Real ID checks and ID upload', 'advanced-age-verification-popup' ),
-		__( 'Rules per country, state and the EU', 'advanced-age-verification-popup' ),
+		__( 'Real ID checks, EU wallet and ID upload', 'advanced-age-verification-popup' ),
+		__( 'AI face age estimation with QR phone hand-off', 'advanced-age-verification-popup' ),
+		__( 'Rules per country, state and the EU; geo-blocking', 'advanced-age-verification-popup' ),
 		__( 'WooCommerce product and checkout tools', 'advanced-age-verification-popup' ),
 		__( 'Audit log, reports and analytics', 'advanced-age-verification-popup' ),
-		__( 'Designer templates and priority support', 'advanced-age-verification-popup' ),
+		__( 'Lockout, bot protection and signed verification', 'advanced-age-verification-popup' ),
+		__( 'Designer templates, A/B test and scheduling', 'advanced-age-verification-popup' ),
+		__( 'Webhooks, REST API, team access and priority support', 'advanced-age-verification-popup' ),
 	);
 	?>
 	<div class="avpf-cmp">
 		<div class="avpf-cmp-head">
-			<span class="avpf-spot-eyebrow"><?php echo avp_free_icon( 'sparkle', 15 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php esc_html_e( 'Free vs Pro', 'advanced-age-verification-popup' ); ?></span>
+			<span class="avpf-eyebrow"><?php avp_free_icon_e( 'sparkle', 15 ); ?> <?php esc_html_e( 'Free vs Pro', 'advanced-age-verification-popup' ); ?></span>
 			<h2><?php esc_html_e( 'Choose the age gate your business needs', 'advanced-age-verification-popup' ); ?></h2>
 			<p><?php esc_html_e( 'Free covers a simple site-wide age gate. Pro adds real ID checks, rules per region, WooCommerce tools and the records regulators and payment providers ask for.', 'advanced-age-verification-popup' ); ?></p>
-			<a class="avpf-btn-ghost avpf-tour-btn" href="<?php echo esc_url( AVP_FREE_VIDEO_URL ); ?>" target="_blank" rel="noopener"><span class="avpf-play" aria-hidden="true">▶</span> <?php esc_html_e( 'Watch the 1-minute tour', 'advanced-age-verification-popup' ); ?> ↗</a>
 		</div>
 
 		<div class="avpf-plans">
 			<div class="avpf-plan">
 				<p class="avpf-plan-name"><?php esc_html_e( 'Free', 'advanced-age-verification-popup' ); ?></p>
 				<p class="avpf-plan-desc"><?php esc_html_e( 'A clean age gate for any site.', 'advanced-age-verification-popup' ); ?></p>
-				<ul><?php foreach ( $free_list as $li ) : ?><li><?php echo avp_free_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?><?php echo esc_html( $li ); ?></li><?php endforeach; ?></ul>
+				<ul><?php foreach ( $free_list as $li ) : ?><li><?php avp_free_icon_e( 'check', 16 ); ?><?php echo esc_html( $li ); ?></li><?php endforeach; ?></ul>
 				<span class="avpf-plan-current"><?php esc_html_e( 'Your current plan', 'advanced-age-verification-popup' ); ?></span>
 			</div>
 			<div class="avpf-plan is-pro">
 				<span class="avpf-plan-flag"><?php esc_html_e( 'Recommended for shops', 'advanced-age-verification-popup' ); ?></span>
 				<p class="avpf-plan-name"><?php esc_html_e( 'Pro', 'advanced-age-verification-popup' ); ?></p>
 				<p class="avpf-plan-desc"><?php esc_html_e( 'Full compliance for age-restricted stores.', 'advanced-age-verification-popup' ); ?></p>
-				<ul><?php foreach ( $pro_list as $li ) : ?><li><?php echo avp_free_icon( 'check', 16 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?><?php echo esc_html( $li ); ?></li><?php endforeach; ?></ul>
+				<ul><?php foreach ( $pro_list as $li ) : ?><li><?php avp_free_icon_e( 'check', 16 ); ?><?php echo esc_html( $li ); ?></li><?php endforeach; ?></ul>
 				<a class="avpf-btn-primary avpf-btn-lg" href="<?php echo esc_url( AVP_FREE_PRO_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'advanced-age-verification-popup' ); ?> ↗</a>
 				<p class="avpf-plan-note"><?php esc_html_e( 'Your current settings carry over automatically.', 'advanced-age-verification-popup' ); ?> <a href="<?php echo esc_url( AVP_FREE_UPGRADE_URL ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'How to upgrade', 'advanced-age-verification-popup' ); ?> ↗</a></p>
 			</div>
@@ -823,12 +850,12 @@ function avp_free_pro_compare() {
 				<span role="columnheader" class="is-pro"><?php esc_html_e( 'Pro', 'advanced-age-verification-popup' ); ?></span>
 			</div>
 			<?php foreach ( $groups as $g ) : ?>
-				<div class="avpf-fgroup" role="row"><span role="rowheader"><?php echo avp_free_icon( $g[0], 18 ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?> <?php echo esc_html( $g[1] ); ?></span></div>
+				<div class="avpf-fgroup" role="row"><span role="rowheader"><?php avp_free_icon_e( $g[0], 18 ); ?> <?php echo esc_html( $g[1] ); ?></span></div>
 				<?php foreach ( $g[2] as $r ) : ?>
 					<div class="avpf-frow" role="row">
-						<span role="cell"><b><?php echo esc_html( $r[0] ); ?></b><small><?php echo esc_html( $r[1] ); ?></small></span>
-						<span role="cell"><?php echo $cell( $r[2] ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped -- escaped in $cell. ?></span>
-						<span role="cell" class="is-pro"><?php echo $cell( $r[3] ); // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped ?></span>
+						<span role="cell"><b><?php echo esc_html( $r[0] ); ?></b><small><?php echo esc_html( $r[1] ); ?></small><?php if ( ! empty( $r[4] ) ) : ?><a class="avpf-fpreview" href="<?php echo esc_url( admin_url( 'admin.php?page=age-verification#tab-' . $r[4] ) ); ?>" data-tab-link="<?php echo esc_attr( $r[4] ); ?>"><?php avp_free_icon_e( 'lock', 13 ); ?> <?php esc_html_e( 'Preview the settings', 'advanced-age-verification-popup' ); ?></a><?php endif; ?></span>
+						<span role="cell"><?php echo wp_kses( $cell( $r[2] ), avp_free_svg_allowed() ); ?></span>
+						<span role="cell" class="is-pro"><?php echo wp_kses( $cell( $r[3] ), avp_free_svg_allowed() ); ?></span>
 					</div>
 				<?php endforeach; ?>
 			<?php endforeach; ?>
